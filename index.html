@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalogue Remacle — Chausson Matériaux & Chausson TP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--suf:#fff;--bd:#e2e5ea;--tx:#1a1d23;--tx2:#5a6072;--ac:#1a6fb5;--ac2:#0d4f8a;--gr:#1a8a4a;--or:#e07b00;--re:#c0392b;--ra:10px;--sh:0 2px 12px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--tx);}
+.hd{background:var(--suf);border-bottom:2px solid var(--ac);padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:var(--sh);}
+.hd img{height:32px;}
+.ht h1{font-size:.95rem;font-weight:700;color:var(--ac);}
+.ht p{font-size:.72rem;color:var(--tx2);}
+.hc{margin-left:auto;font-size:.7rem;color:var(--tx2);text-align:right;}
+.hc a{color:var(--ac);text-decoration:none;}
+.badge{background:rgba(255,255,255,.15);color:rgba(255,255,255,.7);padding:2px 7px;border-radius:10px;font-size:.62rem;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,.25);letter-spacing:.5px;}
+.badge:hover{background:rgba(255,255,255,.25);color:#fff;}
+.nav{display:flex;flex-wrap:wrap;gap:5px;padding:9px 14px;background:var(--suf);border-bottom:1px solid var(--bd);}
+.nb{padding:5px 13px;border:1px solid var(--bd);border-radius:20px;background:var(--suf);font-size:.75rem;cursor:pointer;color:var(--tx2);font-weight:500;}
+.nb:hover{background:var(--ac);color:#fff;border-color:var(--ac);}
+.nba{background:var(--ac2);color:#fff;border-color:var(--ac2);font-weight:700;}
+.zb{background:var(--ac);color:#fff;padding:8px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.zb .zbi{font-size:.78rem;flex:1;}
+.zb .zbv{font-size:.85rem;font-weight:700;cursor:pointer;background:rgba(255,255,255,.18);padding:4px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.4);}
+.zb .zbv:hover{background:rgba(255,255,255,.3);}
+.lay{display:grid;grid-template-columns:220px 1fr 340px;gap:12px;padding:12px;max-width:1500px;margin:0 auto;}
+@media(max-width:1100px){.lay{grid-template-columns:180px 1fr 300px;}}
+@media(max-width:820px){.lay{grid-template-columns:1fr;}}
+.cat-col{display:flex;flex-direction:column;gap:18px;}
+.sidebar{display:flex;flex-direction:column;gap:6px;position:sticky;top:68px;height:fit-content;max-height:calc(100vh - 80px);overflow-y:auto;}
+.sg{background:var(--suf);border-radius:var(--ra);box-shadow:var(--sh);overflow:hidden;}
+.sgh{background:var(--ac2);color:#fff;padding:6px 10px;font-size:.75rem;font-weight:700;cursor:pointer;}
+.sgh2{background:var(--ac2);color:#fff;padding:8px 12px;font-size:.78rem;font-weight:700;letter-spacing:.3px;}
+.sgs{padding:4px 0;}
+.sgi{display:flex;justify-content:space-between;align-items:center;padding:5px 12px;font-size:.7rem;color:var(--tx2);cursor:pointer;text-decoration:none;border-bottom:1px solid #f0f2f5;}
+.sgi:hover{background:#f0f5fb;color:var(--ac);}
+.sgc{background:var(--bd);color:var(--tx2);border-radius:10px;font-size:.62rem;padding:1px 6px;min-width:22px;text-align:center;}
+.cg{background:var(--suf);border-radius:var(--ra);box-shadow:var(--sh);overflow:hidden;}
+.ch{background:var(--ac2);color:#fff;padding:8px 13px;font-size:.85rem;font-weight:700;}
+.sh{background:#e8f0fa;color:var(--ac2);padding:5px 13px;font-size:.75rem;font-weight:600;border-top:1px solid var(--bd);}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--bd);}
+.card{background:var(--suf);padding:10px;display:flex;flex-direction:column;gap:4px;}
+.ca{font-size:.63rem;color:var(--tx2);font-family:monospace;}
+.cn{font-size:.78rem;font-weight:600;line-height:1.3;min-height:2em;}
+.ct{display:inline-block;padding:2px 6px;border-radius:10px;font-size:.63rem;font-weight:500;background:#fef3e2;color:var(--or);}
+.cf{font-size:.88rem;font-weight:700;color:var(--ac);margin-top:2px;}
+.cb{font-size:.68rem;color:var(--tx2);}
+.cz{font-size:.75rem;color:var(--tx2);font-style:italic;}
+.ba{padding:4px 9px;border:none;border-radius:5px;background:var(--ac);color:#fff;font-size:.7rem;font-weight:600;cursor:pointer;margin-top:3px;}
+.ba:hover{background:var(--ac2);}
+.bft{padding:3px 7px;border:1px solid var(--bd);border-radius:4px;background:var(--suf);font-size:.65rem;font-weight:600;cursor:pointer;color:var(--tx2);text-decoration:none;}
+.bft:hover{background:#f0f5fb;color:var(--ac);border-color:var(--ac);}
+.card-btns{display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap;}
+.cp{position:sticky;top:68px;height:fit-content;}
+.cb2{background:var(--suf);border-radius:var(--ra);box-shadow:var(--sh);overflow:hidden;}
+.cbh{background:var(--ac2);color:#fff;padding:8px 13px;font-size:.85rem;font-weight:700;}
+.tw{padding:9px 13px;border-bottom:1px solid var(--bd);}
+.tl{font-size:.7rem;color:var(--tx2);display:flex;justify-content:space-between;margin-bottom:4px;}
+.tb{height:11px;background:#e2e5ea;border-radius:6px;overflow:hidden;}
+.tf{height:100%;background:var(--re);border-radius:6px;transition:width .3s, background .3s;width:0;}
+.zw{padding:8px 13px;border-bottom:1px solid var(--bd);background:#f0f5fb;}
+.zl{font-size:.68rem;color:var(--tx2);}
+.zv{font-size:.78rem;font-weight:600;color:var(--ac);cursor:pointer;text-decoration:underline dashed;}
+.ce{padding:16px;text-align:center;color:var(--tx2);font-size:.78rem;}
+.cl{display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:5px 11px;border-bottom:1px solid var(--bd);font-size:.72rem;}
+.cl:hover{background:#f8f9fb;}
+.cln{font-weight:500;font-size:.7rem;}
+.cla{color:var(--tx2);font-size:.63rem;}
+.clq{display:flex;align-items:center;gap:3px;}
+.clq button{width:19px;height:19px;border:1px solid var(--bd);border-radius:4px;background:var(--suf);cursor:pointer;font-size:.68rem;font-weight:700;}
+.clq span{min-width:17px;text-align:center;font-weight:600;}
+.clp{font-weight:600;color:var(--ac);white-space:nowrap;font-size:.78rem;}
+.cld{color:var(--re);cursor:pointer;border:none;background:none;font-size:.78rem;padding:2px 4px;}
+.tot{padding:8px 13px;border-top:2px solid var(--bd);}
+.tr{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:.76rem;}
+.tr.fr{color:var(--gr);}
+.tr.sr{color:var(--or);}
+.tr.tt{border-top:2px solid var(--ac);margin-top:5px;padding-top:6px;font-weight:700;font-size:.88rem;color:var(--ac);}
+.sn{font-size:.63rem;color:var(--tx2);}
+.act{display:flex;gap:6px;padding:8px 13px;}
+.btn{flex:1;padding:6px;border:1px solid var(--bd);border-radius:5px;background:var(--suf);font-size:.72rem;cursor:pointer;font-weight:500;}
+.br{color:var(--re);border-color:var(--re);}
+.bp{color:var(--ac);border-color:var(--ac);}
+.bm{color:var(--gr);border-color:var(--gr);}
+.cgv{font-size:.65rem;color:var(--tx2);text-align:center;padding:6px 11px;}
+.cgv a{color:var(--ac);}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;justify-content:center;align-items:center;}
+.ov.op{display:flex;}
+.mod{background:var(--suf);border-radius:var(--ra);width:min(820px,96vw);max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.2);}
+.mh{background:var(--ac2);color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.88rem;}
+.mx{background:none;border:none;color:#fff;font-size:1rem;cursor:pointer;}
+.mb{padding:13px;}
+.zg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0;}
+.zc{border:2px solid var(--bd);border-radius:7px;padding:10px;cursor:pointer;transition:.15s;}
+.zc:hover,.zc.sel{border-color:var(--ac);background:#f0f5fb;}
+.zc h4{color:var(--ac);font-size:.82rem;margin-bottom:2px;}
+.zr{font-size:.7rem;font-weight:600;}
+.zco{font-size:.72rem;color:var(--or);font-weight:700;}
+.zd{font-size:.63rem;color:var(--tx2);margin-top:4px;line-height:1.5;}
+.mf{padding:10px 13px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:7px;}
+.bpr{padding:6px 16px;background:var(--ac);color:#fff;border:none;border-radius:5px;cursor:pointer;font-weight:600;font-size:.8rem;}
+.bse{padding:6px 12px;background:var(--suf);border:1px solid var(--bd);border-radius:5px;cursor:pointer;font-size:.8rem;}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <a href="https://www.remacle.be" target="_blank" rel="noopener"><img src="https://www.remacle.be/themes/gbltheme/logo.svg" alt="Remacle" onerror="this.style.display='none'"></a>
+  <div class="ht"><h1>Remacle Béton — Chausson Matériaux / Chausson TP</h1><p>Catalogue Prix Franco · France 2026</p></div>
+  <span class="badge" id="tarif-badge" onclick="document.getElementById('tarif-input').click()" title="Charger un tarif Excel personnalisé">XI</span>
+  <input type="file" id="tarif-input" accept=".xlsx,.xls,.csv" style="display:none" onchange="importerTarif(this)">
+  <div class="hc">+32 81 44 88 88 · <a href="/cdn-cgi/l/email-protection#f69f989099b684939b97959a93d89493"><span class="__cf_email__" data-cfemail="f1989f979eb183949c90929d94df9394">[email&#160;protected]</span></a><br>Christophe Decoster · <a href="tel:+32495806975">+32 495 80 69 75</a> · <a href="/cdn-cgi/l/email-protection#ddbeb9be9dafb8b0bcbeb1b8f3bfb8"><span class="__cf_email__" data-cfemail="fe9d9a9dbe8c9b939f9d929bd09c9b">[email&#160;protected]</span></a></div>
+</div>
+<div class="nav" id="nav"></div>
+<div class="zb" id="zbanner">
+  <span style="font-size:1.1rem">📍</span>
+  <div class="zbi">
+    <strong>Étape 1 — Sélectionnez votre zone de livraison</strong><br>
+    <span style="font-size:.7rem;opacity:.85">Les prix franco par zone s'affichent après sélection.</span>
+  </div>
+  <div class="zbv" onclick="openZone()" id="zbanv">Déterminer votre zone →</div>
+</div>
+<div class="lay">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="cat-col" id="cat"></div>
+  <div class="cp">
+    <div class="cb2">
+      <div class="cbh">🚛 Camion plateau</div>
+      <div class="tw"><div class="tl"><span>Remplissage</span><span id="pct">0%</span></div><div class="tb"><div class="tf" id="tf"></div></div></div>
+      <div class="zw"><div class="zl">📍 Zone de livraison</div><div class="zv" id="zd" onclick="openZone()">Cliquez pour sélectionner →</div></div>
+      <div id="cl"><div class="ce">Ajoutez des produits au camion</div></div>
+      <div class="tot">
+        <div class="tr fr"><span>Sous-total franco HT</span><strong id="tf2">0,00 €</strong></div>
+        <div class="tr sr" id="rs" style="display:none"><span>⛽ Suppl. carburant UPTR 6,6%<br><span class="sn">art. 525845</span></span><strong id="ts">0,00 €</strong></div>
+        <div class="tr tt"><span>TOTAL FRANCO HT</span><strong id="tt">0,00 €</strong></div>
+      </div>
+      <div class="act">
+        <button class="btn br" onclick="resetCart()">Vider ↺</button>
+        <button class="btn bp" onclick="doPDF()">🖨 PDF</button>
+        <button class="btn bm" onclick="doMail()">📧</button>
+      </div>
+      <div style="padding:8px 11px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:5px;">
+        <input id="comptoir" placeholder="Agence / Comptoir" style="border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:.72rem;width:100%">
+        <div style="display:grid;grid-template-columns:80px 1fr;gap:5px">
+          <input id="cp" placeholder="CP" style="border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:.72rem">
+          <input id="ville" placeholder="Ville" style="border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:.72rem">
+        </div>
+        <input id="emailagence" placeholder="Email agence" style="border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:.72rem;width:100%">
+        <input id="refcde" placeholder="Réf. commande (optionnel)" style="border:1px solid var(--bd);border-radius:5px;padding:5px 8px;font-size:.72rem;width:100%">
+      </div>
+      <div class="cgv"><a href="https://www.remacle.be/sites/default/files/documents/cgv/CGV_Remacle_2026.pdf" target="_blank">📄 CGV 2026</a></div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="zm">
+  <div class="mod">
+    <div class="mh">📍 Étape 1 — Déterminer votre zone de livraison<button class="mx" onclick="closeZone()" id="zmx" style="display:none">✕</button></div>
+    <div class="mb">
+      <p style="font-size:.8rem;color:var(--tx2);margin-bottom:10px">Entrez le nom de votre ville ou votre code postal pour déterminer automatiquement la zone de transport depuis Floriffoux (Belgique).</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input id="zsearch" type="text" placeholder="Ex : Lyon, Bordeaux, 75008, 13001..." autocomplete="off"
+          style="flex:1;padding:9px 12px;border:2px solid var(--ac);border-radius:7px;font-size:.85rem;outline:none"
+          oninput="zSearchInput(this.value)" onkeydown="if(event.key==='Enter')zSearchGo()">
+        <button onclick="zSearchGo()" style="padding:8px 16px;background:var(--ac);color:#fff;border:none;border-radius:7px;font-size:.82rem;font-weight:600;cursor:pointer">Calculer →</button>
+      </div>
+      <div id="zsuggest" style="margin-bottom:8px"></div>
+      <div id="zresult" style="margin-bottom:8px"></div>
+      <div class="zg" id="zg"></div>
+    </div>
+    <div class="mf"><button class="bse" onclick="closeZone()" id="zmclose" style="display:none">Fermer</button><button class="bpr" onclick="applyZone()">Appliquer</button></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+var PRODUCTS = [{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260525","name":"CHAMBRE DE VISITE 30-E 38/H30","poids":48,"palQty":27,"frac":0.00185185,"fracPal":0.05,"maxCam":540,"prixNet":8.1513,"prixBrut":16.9395,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260526","name":"CHAMBRE DE VISITE 40-E 48/H30","poids":65,"palQty":12,"frac":0.00245098,"fracPal":0.029412,"maxCam":408,"prixNet":12.3311,"prixBrut":26.0479,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260527","name":"CHAMBRE DE VISITE 50-E 58/H30","poids":84,"palQty":12,"frac":0.00320513,"fracPal":0.038462,"maxCam":312,"prixNet":19.4363,"prixBrut":37.2557,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260528","name":"CHAMBRE DE VISITE 60-E 72/H30","poids":150,"palQty":6,"frac":0.00555556,"fracPal":0.033333,"maxCam":180,"prixNet":29.3657,"prixBrut":60.0157,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260529","name":"CHAMBRE DE VISITE 60-E 72/H50","poids":230,"palQty":4,"frac":0.00862069,"fracPal":0.034483,"maxCam":116,"prixNet":42.7823,"prixBrut":70.135,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"260530","name":"CHAMBRE DE VISITE 80-E 92/H60","poids":400,"palQty":2,"frac":0.01470588,"fracPal":0.029412,"maxCam":68,"prixNet":81.113,"prixBrut":132.9721,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRES DE VISITE/REHAUSSE et COUVERCLE","art":"474498","name":"CHAMBRE DE VISITE 100-E116/H100","poids":950,"palQty":1,"frac":0.03571429,"fracPal":0.035714,"maxCam":28,"prixNet":250.8139,"prixBrut":432.1397,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260592","name":"COUVERCLE 38","poids":11,"palQty":20,"frac":0.00041667,"fracPal":0.008333,"maxCam":2400,"prixNet":3.3233,"prixBrut":6.487,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260594","name":"COUVERCLE 48","poids":19,"palQty":20,"frac":0.00070423,"fracPal":0.014085,"maxCam":1420,"prixNet":4.8071,"prixBrut":8.1865,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260596","name":"COUVERCLE 58","poids":28,"palQty":20,"frac":0.00104167,"fracPal":0.020833,"maxCam":960,"prixNet":6.3963,"prixBrut":10.4858,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260597","name":"COUVERCLE 70","poids":41,"palQty":20,"frac":0.0015625,"fracPal":0.03125,"maxCam":640,"prixNet":12.8469,"prixBrut":21.0605,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260601","name":"COUVERCLE 80","poids":76,"palQty":1,"frac":0.00294118,"fracPal":0.002941,"maxCam":340,"prixNet":18.6199,"prixBrut":30.5244,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260602","name":"COUVERCLE 92","poids":34,"palQty":1,"frac":0.00126582,"fracPal":0.001266,"maxCam":790,"prixNet":13.5719,"prixBrut":22.249,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"273889","name":"COUVERCLE 114 T60","poids":137,"palQty":1,"frac":0.00526316,"fracPal":0.005263,"maxCam":190,"prixNet":63.2655,"prixBrut":103.714,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260845","name":"REHAUSSE 30-E 38/H30","poids":38,"palQty":27,"frac":0.0014245,"fracPal":0.038462,"maxCam":702,"prixNet":6.5834,"prixBrut":13.5294,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260846","name":"REHAUSSE 40-E 48/H30","poids":45,"palQty":12,"frac":0.00166667,"fracPal":0.02,"maxCam":600,"prixNet":10.5544,"prixBrut":19.3943,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260847","name":"REHAUSSE 50-E 58/H30","poids":53,"palQty":12,"frac":0.00198413,"fracPal":0.02381,"maxCam":504,"prixNet":11.2866,"prixBrut":26.5255,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260848","name":"REHAUSSE 50-E 58/H12","poids":26,"palQty":24,"frac":0.00096899,"fracPal":0.023256,"maxCam":1032,"prixNet":9.1405,"prixBrut":14.9845,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260849","name":"REHAUSSE 60-E 72/H30","poids":96,"palQty":6,"frac":0.00362319,"fracPal":0.021739,"maxCam":276,"prixNet":21.9438,"prixBrut":42.9429,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260851","name":"REHAUSSE 70-E 82/H30","poids":114,"palQty":3,"frac":0.004329,"fracPal":0.012987,"maxCam":231,"prixNet":36.1014,"prixBrut":59.1826,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"260852","name":"REHAUSSE 80-E 92/H30","poids":129,"palQty":3,"frac":0.00490196,"fracPal":0.014706,"maxCam":204,"prixNet":41.1087,"prixBrut":67.3913,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"474502","name":"REHAUSSE 100-E 116/H50","poids":350,"palQty":3,"frac":0.01333333,"fracPal":0.04,"maxCam":75,"prixNet":78.8024,"prixBrut":129.1843,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"444891","name":"REHAUSSE 60-E 76/H10 RENF","poids":50,"palQty":1,"frac":0.00189394,"fracPal":0.001894,"maxCam":528,"prixNet":84.6906,"prixBrut":138.837,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"315456","name":"REHAUSSE 60-E 76/H15 RENF","poids":75,"palQty":1,"frac":0.00277778,"fracPal":0.002778,"maxCam":360,"prixNet":87.7193,"prixBrut":143.8022,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"315455","name":"REHAUSSE 60-E 76/H20 RENF","poids":104,"palQty":1,"frac":0.00384615,"fracPal":0.003846,"maxCam":260,"prixNet":92.502,"prixBrut":151.6425,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"528957","name":"REHAUSSE 60-E 76/H30 RENF","poids":152,"palQty":1,"frac":0.00568182,"fracPal":0.005682,"maxCam":176,"prixNet":101.2912,"prixBrut":166.0512,"bfa":0.1525,"type":"palette"},{"section":"CHAMBRE DE VISITE 100-E116/H50","art":"528958","name":"REHAUSSE 60-E 76/H50 RENF","poids":254,"palQty":1,"frac":0.00961538,"fracPal":0.009615,"maxCam":104,"prixNet":110.3234,"prixBrut":180.858,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"495322","name":"CITERNE 3000 T60","poids":2200,"palQty":7,"frac":0.14285714,"fracPal":1.0,"maxCam":7,"prixNet":308.2217,"prixBrut":497.1318,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262462","name":"CITERNE 5200 T50","poids":3420,"palQty":6,"frac":0.16666667,"fracPal":1.0,"maxCam":6,"prixNet":417.2663,"prixBrut":758.666,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262022","name":"CITERNE 7500 T50","poids":4400,"palQty":6,"frac":0.16666667,"fracPal":1.0,"maxCam":6,"prixNet":618.2812,"prixBrut":1124.1476,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262444","name":"CITERNE 10000 T50","poids":5100,"palQty":5,"frac":0.2,"fracPal":1.0,"maxCam":5,"prixNet":663.895,"prixBrut":1475.3222,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262450","name":"CITERNE 15000 Ovale T60","poids":8600,"palQty":3,"frac":0.33333333,"fracPal":1.0,"maxCam":3,"prixNet":1477.4421,"prixBrut":2272.9879,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262454","name":"CITERNE 20000 T60","poids":10300,"palQty":2,"frac":0.5,"fracPal":1.0,"maxCam":2,"prixNet":2007.1954,"prixBrut":3087.993,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262463","name":"CITERNE 5200 RENF T60","poids":4000,"palQty":6,"frac":0.16666667,"fracPal":1.0,"maxCam":6,"prixNet":824.0491,"prixBrut":1498.271,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262466","name":"CITERNE 7500 RENF T60","poids":5100,"palQty":5,"frac":0.2,"fracPal":1.0,"maxCam":5,"prixNet":1056.9912,"prixBrut":1921.8022,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262445","name":"CITERNE 10000 RENF T60","poids":6200,"palQty":4,"frac":0.25,"fracPal":1.0,"maxCam":4,"prixNet":1114.1727,"prixBrut":2475.9394,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262456","name":"CITERNE 20000 RENF T60","poids":11800,"palQty":2,"frac":0.5,"fracPal":1.0,"maxCam":2,"prixNet":2939.5632,"prixBrut":4522.405,"bfa":0.1525,"type":"palette"},{"section":"COMBI","art":"443826","name":"KIT COMBI 150","poids":115,"palQty":null,"frac":0.00757576,"fracPal":null,"maxCam":132,"prixNet":818.0442,"prixBrut":2045.1104,"bfa":0.1525,"type":"palette"},{"section":"COMBI","art":"443078","name":"KIT COMBI 450","poids":360,"palQty":null,"frac":0.03846154,"fracPal":null,"maxCam":26,"prixNet":1012.3276,"prixBrut":2249.617,"bfa":0.1525,"type":"palette"},{"section":"CITERNE avec FILTRE INTEGRE","art":"262468","name":"OPTI CITERNE 5200 litres","poids":3500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":711.2222,"prixBrut":1293.1313,"bfa":0.1525,"type":"citerne"},{"section":"CITERNE avec FILTRE INTEGRE","art":"262469","name":"OPTI CITERNE 7500 litres","poids":4500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":912.011,"prixBrut":1658.2018,"bfa":0.1525,"type":"citerne"},{"section":"CITERNE avec FILTRE INTEGRE","art":"262570","name":"OPTI CITERNE 1000 litres","poids":5200,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":904.4543,"prixBrut":2009.8985,"bfa":0.1525,"type":"citerne"},{"section":"couvercle standard","art":"262802","name":"TEMPO+ 5200 - RU 3000","poids":3500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":811.6533,"prixBrut":1475.7332,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262803","name":"TEMPO+ 7500 - RU 4000","poids":4500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1052.7819,"prixBrut":1914.1489,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262797","name":"TEMPO+ 10000 - RU 4650","poids":5200,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":1203.181,"prixBrut":2187.6019,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262798","name":"TEMPO+ 15000 - RU 8800","poids":8700,"palQty":null,"frac":0.33333333,"fracPal":null,"maxCam":3,"prixNet":1931.4177,"prixBrut":3511.6685,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262799","name":"TEMPO+ 20000 - RU 14000 Type H","poids":10400,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":2580.502,"prixBrut":4691.8219,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"439732","name":"TEMPO+ 5200 - RU 3000 RENF","poids":4000,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1225.9382,"prixBrut":2228.9786,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"439733","name":"TEMPO+ 7500 - RU 4000 RENF","poids":5100,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":1500.0144,"prixBrut":2727.2989,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"439734","name":"TEMPO+ 10000 - RU 4650 RENF","poids":6200,"palQty":null,"frac":0.25,"fracPal":null,"maxCam":4,"prixNet":1723.6337,"prixBrut":3133.8795,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"471983","name":"TEMPO+ 20000 - RU 14000 Type H RENF","poids":11800,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":3375.037,"prixBrut":6136.4309,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"262545","name":"FILTRE A EAU MOUSSE 150","poids":127,"palQty":12,"frac":0.005,"fracPal":0.06,"maxCam":200,"prixNet":119.4638,"prixBrut":183.7905,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"262546","name":"FILTRE A EAU SANS FOND","poids":117,"palQty":12,"frac":0.00438596,"fracPal":0.052632,"maxCam":228,"prixNet":108.6048,"prixBrut":167.0843,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"262544","name":"FILTRE A EAU 400 - 280","poids":122,"palQty":4,"frac":0.00462963,"fracPal":0.018519,"maxCam":216,"prixNet":289.3961,"prixBrut":445.2248,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"262530","name":"DISCONNECTEUR","poids":95,"palQty":12,"frac":0.00362319,"fracPal":0.043478,"maxCam":276,"prixNet":113.4278,"prixBrut":174.5043,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260916","name":"ANNEAU 110/50","poids":235,"palQty":3,"frac":0.00877193,"fracPal":0.026316,"maxCam":114,"prixNet":38.8779,"prixBrut":88.1186,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260914","name":"ANNEAU 110/100","poids":470,"palQty":2,"frac":0.01785714,"fracPal":0.035714,"maxCam":56,"prixNet":43.0178,"prixBrut":112.878,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260917","name":"ANNEAU PERFO 110 x 50","poids":235,"palQty":3,"frac":0.00877193,"fracPal":0.026316,"maxCam":114,"prixNet":38.872,"prixBrut":93.9391,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260919","name":"ANNEAU 110/100 PERFORE","poids":450,"palQty":2,"frac":0.01666667,"fracPal":0.033333,"maxCam":60,"prixNet":44.2163,"prixBrut":129.8952,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260918","name":"ANNEAU 110/100 + FOND","poids":600,"palQty":1,"frac":0.02272727,"fracPal":0.022727,"maxCam":44,"prixNet":140.9653,"prixBrut":234.9421,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260913","name":"ANNEAU 110/100 ARME","poids":500,"palQty":2,"frac":0.01851852,"fracPal":0.037037,"maxCam":54,"prixNet":82.3225,"prixBrut":137.2041,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"260564","name":"COUVERCLE 110 T50","poids":130,"palQty":10,"frac":0.005,"fracPal":0.05,"maxCam":200,"prixNet":57.1965,"prixBrut":95.3276,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"517806","name":"BASSIN D'INFILTRATION 1.500 liter  B125","poids":1700,"palQty":null,"frac":0.1,"fracPal":null,"maxCam":10,"prixNet":469.7254,"prixBrut":722.6544,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"517807","name":"BASSIN D'INFILTRATION 2500  liter B125","poids":2000,"palQty":null,"frac":0.1,"fracPal":null,"maxCam":10,"prixNet":554.9948,"prixBrut":853.8381,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262464","name":"PUITS D'INFILTRATION COMBI 5200 litres (2000l/3200l)","poids":3400,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":642.524,"prixBrut":988.4985,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262023","name":"PUITS D'INFILTRATION COMBI 7200 litres (2500l/5000l)","poids":4380,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1044.1061,"prixBrut":1606.3171,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262451","name":"PUITS D'INFILTRATION COMBI 10000 litres (3000l/7000l)","poids":5080,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":1285.0553,"prixBrut":1977.0082,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"515352","name":"PUITS D'INFILTRATION 3000","poids":2180,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":348.6009,"prixBrut":536.3091,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262950","name":"PUITS D'INFILTRATION 5200","poids":3400,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":536.0348,"prixBrut":824.6689,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262951","name":"PUITS D'INFILTRATION 7500","poids":4380,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":870.867,"prixBrut":1339.7954,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"262945","name":"PUITS D'INFILTRATION 10000","poids":5080,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":1071.3764,"prixBrut":1648.2714,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"441211","name":"PUITS D'INFILTRATION 15000","poids":8580,"palQty":null,"frac":0.33333333,"fracPal":null,"maxCam":3,"prixNet":1732.0951,"prixBrut":2664.7617,"bfa":0.1525,"type":"palette"},{"section":"ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION","art":"461281","name":"PUITS D'INFILTRATION 20000 Type H","poids":10280,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":2393.9618,"prixBrut":3683.0182,"bfa":0.1525,"type":"palette"},{"section":"TRADIVIN","art":"260922","name":"TRADIVIN CLASSIC","poids":32,"palQty":16,"frac":0.00120192,"fracPal":0.019231,"maxCam":832,"prixNet":29.3497,"prixBrut":45.1534,"bfa":0.06,"type":"palette"},{"section":"TRADIVIN","art":"260923","name":"TRADIVIN DUO","poids":26,"palQty":16,"frac":0.00097656,"fracPal":0.015625,"maxCam":1024,"prixNet":29.3497,"prixBrut":45.1534,"bfa":0.06,"type":"palette"},{"section":"TRADIVIN","art":"260924","name":"TRADIVIN OCTO","poids":26,"palQty":16,"frac":0.00096296,"fracPal":0.015407,"maxCam":1038,"prixNet":29.3497,"prixBrut":45.1534,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"455333","name":"CAVE D1","poids":9500,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":4789.7042,"prixBrut":6842.4346,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"455363","name":"CAVE D2","poids":12000,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":5339.4316,"prixBrut":7627.7595,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300687","name":"CAVE D3","poids":19600,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":9966.6281,"prixBrut":14238.0401,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300688","name":"CAVE D4","poids":22400,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":11225.4805,"prixBrut":16036.4007,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300689","name":"CAVE D5","poids":25200,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":12483.5554,"prixBrut":17833.6506,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300690","name":"CAVE D6","poids":28000,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":13821.7179,"prixBrut":19745.3113,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300691","name":"CAVE D7","poids":30800,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":15076.6826,"prixBrut":21538.118,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300692","name":"CAVE D8","poids":33700,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":16385.2983,"prixBrut":23407.5689,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300693","name":"CAVE D9","poids":36500,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":17700.9118,"prixBrut":25287.0169,"bfa":0.06,"type":"palette"},{"section":"CAVES","art":"300694","name":"CAVE D10","poids":39300,"palQty":null,"frac":1.0,"fracPal":null,"maxCam":1,"prixNet":19042.1845,"prixBrut":27203.1207,"bfa":0.06,"type":"palette"},{"section":"FOSSE DE GRAISSAGE/DEBOURBEUR","art":"455230","name":"FOSSE DE GRAISSAGE B 350","poids":3750,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":1547.6549,"prixBrut":2309.9326,"bfa":0.1525,"type":"citerne"},{"section":"FOSSE DE GRAISSAGE/DEBOURBEUR","art":"455231","name":"FOSSE DE GRAISSAGE C 590","poids":7500,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":2191.7451,"prixBrut":3271.2614,"bfa":0.1525,"type":"citerne"},{"section":"LINTEAU ARME CREUX","art":"444870","name":"LINTEAU 9/14/120","poids":24,"palQty":24,"frac":0.00088889,"fracPal":0.021333,"maxCam":1125,"prixNet":5.6308,"prixBrut":9.7083,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444871","name":"LINTEAU 9/14/140","poids":31,"palQty":24,"frac":0.00114815,"fracPal":0.027556,"maxCam":871,"prixNet":6.8549,"prixBrut":11.8188,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444872","name":"LINTEAU 9/14/160","poids":38,"palQty":24,"frac":0.00140741,"fracPal":0.033778,"maxCam":711,"prixNet":8.3431,"prixBrut":14.3847,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444873","name":"LINTEAU 9/14/180","poids":42,"palQty":24,"frac":0.00155556,"fracPal":0.037333,"maxCam":643,"prixNet":9.5672,"prixBrut":16.4952,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444874","name":"LINTEAU 9/14/200","poids":42,"palQty":24,"frac":0.00155556,"fracPal":0.037333,"maxCam":643,"prixNet":10.4434,"prixBrut":18.0058,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444876","name":"LINTEAU 9/14/220","poids":42,"palQty":24,"frac":0.00155556,"fracPal":0.037333,"maxCam":643,"prixNet":10.54,"prixBrut":18.1724,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444877","name":"LINTEAU 9/14/240","poids":50,"palQty":24,"frac":0.00185185,"fracPal":0.044444,"maxCam":540,"prixNet":12.6403,"prixBrut":21.7936,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444878","name":"LINTEAU 9/14/260","poids":61,"palQty":24,"frac":0.00225926,"fracPal":0.054222,"maxCam":443,"prixNet":14.5344,"prixBrut":25.0593,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444879","name":"LINTEAU 9/14/300","poids":70,"palQty":24,"frac":0.00259259,"fracPal":0.062222,"maxCam":386,"prixNet":15.6618,"prixBrut":27.0032,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"450558","name":"LINTEAU 9/14/340","poids":73,"palQty":24,"frac":0.0027037,"fracPal":0.064889,"maxCam":370,"prixNet":17.0921,"prixBrut":29.4691,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260448","name":"LINTEAU 9/19/100","poids":38,"palQty":18,"frac":0.00140741,"fracPal":0.025333,"maxCam":711,"prixNet":5.27,"prixBrut":9.0862,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260449","name":"LINTEAU 9/19/120","poids":45,"palQty":18,"frac":0.00166667,"fracPal":0.03,"maxCam":600,"prixNet":6.3975,"prixBrut":11.0301,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260450","name":"LINTEAU 9/19/140","poids":54,"palQty":18,"frac":0.002,"fracPal":0.036,"maxCam":500,"prixNet":7.9823,"prixBrut":13.7626,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260451","name":"LINTEAU 9/19/160","poids":61,"palQty":18,"frac":0.00225926,"fracPal":0.040667,"maxCam":443,"prixNet":9.3159,"prixBrut":16.0619,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260452","name":"LINTEAU 9/19/180","poids":68,"palQty":18,"frac":0.00251852,"fracPal":0.045333,"maxCam":397,"prixNet":10.54,"prixBrut":18.1724,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260453","name":"LINTEAU 9/19/200","poids":76,"palQty":18,"frac":0.00281481,"fracPal":0.050667,"maxCam":355,"prixNet":11.6675,"prixBrut":20.1163,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260454","name":"LINTEAU 9/19/220","poids":82,"palQty":18,"frac":0.00303704,"fracPal":0.054667,"maxCam":329,"prixNet":12.7949,"prixBrut":22.0602,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260455","name":"LINTEAU 9/19/240","poids":92,"palQty":18,"frac":0.00340741,"fracPal":0.061333,"maxCam":293,"prixNet":13.8193,"prixBrut":23.8263,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260456","name":"LINTEAU 9/19/260","poids":98,"palQty":18,"frac":0.00362963,"fracPal":0.065333,"maxCam":276,"prixNet":15.0434,"prixBrut":25.9368,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260458","name":"LINTEAU 9/19/300","poids":117,"palQty":18,"frac":0.00433333,"fracPal":0.078,"maxCam":231,"prixNet":17.8072,"prixBrut":30.7021,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260460","name":"LINTEAU 9/19/340","poids":132,"palQty":18,"frac":0.00488889,"fracPal":0.088,"maxCam":205,"prixNet":21.8531,"prixBrut":37.6778,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444859","name":"LINTEAU 14/14/120","poids":44,"palQty":16,"frac":0.00162963,"fracPal":0.026074,"maxCam":614,"prixNet":7.7246,"prixBrut":13.3183,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444861","name":"LINTEAU 14/14/140","poids":52,"palQty":16,"frac":0.00192593,"fracPal":0.030815,"maxCam":519,"prixNet":9.0067,"prixBrut":15.5288,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444863","name":"LINTEAU 14/14/160","poids":58,"palQty":16,"frac":0.00214815,"fracPal":0.03437,"maxCam":466,"prixNet":11.0554,"prixBrut":19.0611,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444865","name":"LINTEAU 14/14/180","poids":70,"palQty":16,"frac":0.00259259,"fracPal":0.041481,"maxCam":386,"prixNet":12.1829,"prixBrut":21.0049,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444866","name":"LINTEAU 14/14/200","poids":74,"palQty":16,"frac":0.00274074,"fracPal":0.043852,"maxCam":365,"prixNet":13.7162,"prixBrut":23.6486,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444868","name":"LINTEAU 14/14/240","poids":90,"palQty":16,"frac":0.00333333,"fracPal":0.053333,"maxCam":300,"prixNet":17.659,"prixBrut":30.4466,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"444869","name":"LINTEAU 14/14/300","poids":110,"palQty":16,"frac":0.00407407,"fracPal":0.065185,"maxCam":245,"prixNet":20.6741,"prixBrut":35.6451,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260386","name":"LINTEAU 14/19/100","poids":43,"palQty":12,"frac":0.00159259,"fracPal":0.019111,"maxCam":628,"prixNet":7.1126,"prixBrut":12.2631,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260387","name":"LINTEAU 14/19/120","poids":64,"palQty":12,"frac":0.00237037,"fracPal":0.028444,"maxCam":422,"prixNet":8.5493,"prixBrut":14.7401,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260388","name":"LINTEAU 14/19/140","poids":61,"palQty":12,"frac":0.00225926,"fracPal":0.027111,"maxCam":443,"prixNet":9.8764,"prixBrut":17.0283,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260389","name":"LINTEAU 14/19/160","poids":69,"palQty":12,"frac":0.00255556,"fracPal":0.030667,"maxCam":391,"prixNet":11.6159,"prixBrut":20.0275,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260390","name":"LINTEAU 14/19/180","poids":78,"palQty":12,"frac":0.00288889,"fracPal":0.034667,"maxCam":346,"prixNet":12.9495,"prixBrut":22.3268,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260391","name":"LINTEAU 14/19/200","poids":97,"palQty":12,"frac":0.00359259,"fracPal":0.043111,"maxCam":278,"prixNet":14.6375,"prixBrut":25.237,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260392","name":"LINTEAU 14/19/220","poids":94,"palQty":12,"frac":0.00348148,"fracPal":0.041778,"maxCam":287,"prixNet":16.1193,"prixBrut":27.7918,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260393","name":"LINTEAU 14/19/240","poids":104,"palQty":12,"frac":0.00385185,"fracPal":0.046222,"maxCam":260,"prixNet":17.5044,"prixBrut":30.18,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260394","name":"LINTEAU 14/19/260","poids":112,"palQty":12,"frac":0.00414815,"fracPal":0.049778,"maxCam":241,"prixNet":18.9862,"prixBrut":32.7348,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260396","name":"LINTEAU 14/19/300","poids":134,"palQty":12,"frac":0.00496296,"fracPal":0.059556,"maxCam":201,"prixNet":23.8503,"prixBrut":41.1213,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260398","name":"LINTEAU 14/19/340","poids":146,"palQty":12,"frac":0.00540741,"fracPal":0.064889,"maxCam":185,"prixNet":27.0201,"prixBrut":46.5863,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260411","name":"LINTEAU 19/19/100","poids":63,"palQty":9,"frac":0.00233333,"fracPal":0.021,"maxCam":429,"prixNet":8.6008,"prixBrut":14.829,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260412","name":"LINTEAU 19/19/120","poids":76,"palQty":9,"frac":0.00281481,"fracPal":0.025333,"maxCam":355,"prixNet":10.2372,"prixBrut":17.6504,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260413","name":"LINTEAU 19/19/140","poids":92,"palQty":9,"frac":0.00340741,"fracPal":0.030667,"maxCam":293,"prixNet":12.0282,"prixBrut":20.7384,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260414","name":"LINTEAU 19/19/160","poids":106,"palQty":9,"frac":0.00392593,"fracPal":0.035333,"maxCam":255,"prixNet":14.2252,"prixBrut":24.5261,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260415","name":"LINTEAU 19/19/180","poids":117,"palQty":9,"frac":0.00433333,"fracPal":0.039,"maxCam":231,"prixNet":15.8165,"prixBrut":27.2698,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260416","name":"LINTEAU 19/19/200","poids":131,"palQty":9,"frac":0.00485185,"fracPal":0.043667,"maxCam":206,"prixNet":17.8072,"prixBrut":30.7021,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260417","name":"LINTEAU 19/19/220","poids":143,"palQty":9,"frac":0.0052963,"fracPal":0.047667,"maxCam":189,"prixNet":19.347,"prixBrut":33.3569,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260418","name":"LINTEAU 19/19/240","poids":157,"palQty":9,"frac":0.00581481,"fracPal":0.052333,"maxCam":172,"prixNet":22.0593,"prixBrut":38.0333,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260419","name":"LINTEAU 19/19/260","poids":173,"palQty":9,"frac":0.00640741,"fracPal":0.057667,"maxCam":156,"prixNet":23.8503,"prixBrut":41.1213,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260421","name":"LINTEAU 19/19/300","poids":198,"palQty":9,"frac":0.00733333,"fracPal":0.066,"maxCam":136,"prixNet":28.096,"prixBrut":48.4413,"bfa":0.06,"type":"palette"},{"section":"LINTEAU ARME CREUX","art":"260423","name":"LINTEAU 19/19/340","poids":224,"palQty":9,"frac":0.0082963,"fracPal":0.074667,"maxCam":121,"prixNet":33.4175,"prixBrut":57.6164,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260461","name":"PRELINTEAU 9/7/100","poids":12,"palQty":18,"frac":0.00044444,"fracPal":0.008,"maxCam":2250,"prixNet":3.6014,"prixBrut":6.2093,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260462","name":"PRELINTEAU 9/7/120","poids":15,"palQty":18,"frac":0.00055556,"fracPal":0.01,"maxCam":1800,"prixNet":4.2779,"prixBrut":7.3756,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260463","name":"PRELINTEAU 9/7/140","poids":18,"palQty":18,"frac":0.00066667,"fracPal":0.012,"maxCam":1500,"prixNet":5.0574,"prixBrut":8.7197,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260464","name":"PRELINTEAU 9/7/160","poids":20,"palQty":18,"frac":0.00074074,"fracPal":0.013333,"maxCam":1350,"prixNet":5.9465,"prixBrut":10.2525,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260465","name":"PRELINTEAU 9/7/180","poids":24,"palQty":18,"frac":0.00088889,"fracPal":0.016,"maxCam":1125,"prixNet":6.7325,"prixBrut":11.6077,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260466","name":"PRELINTEAU 9/7/200","poids":25,"palQty":18,"frac":0.00092593,"fracPal":0.016667,"maxCam":1080,"prixNet":7.5636,"prixBrut":13.0406,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260467","name":"PRELINTEAU 9/7/220","poids":28,"palQty":18,"frac":0.00103704,"fracPal":0.018667,"maxCam":964,"prixNet":8.1369,"prixBrut":14.0292,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260468","name":"PRELINTEAU 9/7/240","poids":31,"palQty":18,"frac":0.00114815,"fracPal":0.020667,"maxCam":871,"prixNet":8.8714,"prixBrut":15.2955,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260469","name":"PRELINTEAU 9/7/260","poids":34,"palQty":18,"frac":0.00125926,"fracPal":0.022667,"maxCam":794,"prixNet":9.754,"prixBrut":16.8173,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260471","name":"PRELINTEAU 9/7/300","poids":38,"palQty":18,"frac":0.00140741,"fracPal":0.025333,"maxCam":711,"prixNet":11.0619,"prixBrut":19.0722,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260472","name":"PRELINTEAU 9/7/340","poids":44,"palQty":18,"frac":0.00162963,"fracPal":0.029333,"maxCam":614,"prixNet":13.0397,"prixBrut":22.4823,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260399","name":"PRELINTEAU 14/7/100","poids":18,"palQty":12,"frac":0.00066667,"fracPal":0.008,"maxCam":1500,"prixNet":5.4762,"prixBrut":9.4417,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260400","name":"PRELINTEAU 14/7/120","poids":22,"palQty":12,"frac":0.00081481,"fracPal":0.009778,"maxCam":1227,"prixNet":6.5199,"prixBrut":11.2411,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260401","name":"PRELINTEAU 14/7/140","poids":27,"palQty":12,"frac":0.001,"fracPal":0.012,"maxCam":1000,"prixNet":7.5636,"prixBrut":13.0406,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260402","name":"PRELINTEAU 14/7/160","poids":31,"palQty":12,"frac":0.00114815,"fracPal":0.013778,"maxCam":871,"prixNet":8.8199,"prixBrut":15.2066,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260403","name":"PRELINTEAU 14/7/180","poids":34,"palQty":12,"frac":0.00125926,"fracPal":0.015111,"maxCam":794,"prixNet":10.0182,"prixBrut":17.2727,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260404","name":"PRELINTEAU 14/7/200","poids":38,"palQty":12,"frac":0.00140741,"fracPal":0.016889,"maxCam":711,"prixNet":11.268,"prixBrut":19.4276,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260405","name":"PRELINTEAU 14/7/220","poids":40,"palQty":12,"frac":0.00148148,"fracPal":0.017778,"maxCam":675,"prixNet":12.5759,"prixBrut":21.6825,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260406","name":"PRELINTEAU 14/7/240","poids":46,"palQty":12,"frac":0.0017037,"fracPal":0.020444,"maxCam":587,"prixNet":13.4585,"prixBrut":23.2043,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260407","name":"PRELINTEAU 14/7/260","poids":51,"palQty":12,"frac":0.00188889,"fracPal":0.022667,"maxCam":529,"prixNet":14.2445,"prixBrut":24.5595,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260409","name":"PRELINTEAU 14/7/300","poids":59,"palQty":12,"frac":0.00218519,"fracPal":0.026222,"maxCam":458,"prixNet":16.9053,"prixBrut":29.147,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260410","name":"PRELINTEAU 14/7/340","poids":83,"palQty":12,"frac":0.00307407,"fracPal":0.036889,"maxCam":325,"prixNet":19.3534,"prixBrut":33.368,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260424","name":"PRELINTEAU 19/7/100","poids":24,"palQty":9,"frac":0.00088889,"fracPal":0.008,"maxCam":1125,"prixNet":7.4089,"prixBrut":12.774,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260425","name":"PRELINTEAU 19/7/120","poids":29,"palQty":9,"frac":0.00107407,"fracPal":0.009667,"maxCam":931,"prixNet":8.8199,"prixBrut":15.2066,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260426","name":"PRELINTEAU 19/7/140","poids":33,"palQty":9,"frac":0.00122222,"fracPal":0.011,"maxCam":818,"prixNet":10.2759,"prixBrut":17.717,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260427","name":"PRELINTEAU 19/7/160","poids":39,"palQty":9,"frac":0.00144444,"fracPal":0.013,"maxCam":692,"prixNet":11.9445,"prixBrut":20.594,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260428","name":"PRELINTEAU 19/7/180","poids":43,"palQty":9,"frac":0.00159259,"fracPal":0.014333,"maxCam":628,"prixNet":13.4585,"prixBrut":23.2043,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260429","name":"PRELINTEAU 19/7/200","poids":47,"palQty":9,"frac":0.00174074,"fracPal":0.015667,"maxCam":574,"prixNet":15.1271,"prixBrut":26.0812,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260430","name":"PRELINTEAU 19/7/220","poids":53,"palQty":9,"frac":0.00196296,"fracPal":0.017667,"maxCam":509,"prixNet":16.6927,"prixBrut":28.7804,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260431","name":"PRELINTEAU 19/7/240","poids":57,"palQty":9,"frac":0.00211111,"fracPal":0.019,"maxCam":474,"prixNet":18.0005,"prixBrut":31.0353,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260432","name":"PRELINTEAU 19/7/260","poids":64,"palQty":9,"frac":0.00237037,"fracPal":0.021333,"maxCam":422,"prixNet":19.566,"prixBrut":33.7345,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260434","name":"PRELINTEAU 19/7/300","poids":72,"palQty":9,"frac":0.00266667,"fracPal":0.024,"maxCam":375,"prixNet":23.1094,"prixBrut":39.8439,"bfa":0.06,"type":"palette"},{"section":"PRE LINTEAU ARME CREUX","art":"260435","name":"PRELINTEAU 19/7/340","poids":83,"palQty":9,"frac":0.00307407,"fracPal":0.027667,"maxCam":325,"prixNet":26.6593,"prixBrut":45.9643,"bfa":0.06,"type":"palette"},{"section":"ASSELETS","art":"260382","name":"ASSELETS BETON 14/19/60","poids":40,"palQty":null,"frac":0.00148148,"fracPal":null,"maxCam":675,"prixNet":18.2524,"prixBrut":28.0806,"bfa":0.06,"type":"palette"},{"section":"ASSELETS","art":"260383","name":"ASSELETS BETON 14/19/80","poids":53,"palQty":null,"frac":0.00196296,"fracPal":null,"maxCam":509,"prixNet":20.8589,"prixBrut":32.0906,"bfa":0.06,"type":"palette"},{"section":"DISTANCEURS","art":"453291","name":"DISTANCEUR 100/40/40","poids":3,"palQty":480,"frac":0.00014286,"fracPal":0.068571,"maxCam":7000,"prixNet":1.6534,"prixBrut":2.5437,"bfa":0.06,"type":"palette"},{"section":"BLOC EMPILABLE","art":"468633","name":"BLOC EMPILABLE 160 x 80 x 80","poids":2360,"palQty":null,"frac":0.09090909,"fracPal":null,"maxCam":11,"prixNet":186.8851,"prixBrut":287.5155,"bfa":0.06,"type":"palette"},{"section":"BLOC EMPILABLE","art":"468635","name":"BLOC EMPILABLE 80 x 80 x 80","poids":1180,"palQty":null,"frac":0.04545455,"fracPal":null,"maxCam":22,"prixNet":99.9623,"prixBrut":153.7882,"bfa":0.06,"type":"palette"},{"section":"BLOC EMPILABLE","art":"468636","name":"BLOC EMPILABLE finition 160 x 80 x 80","poids":2320,"palQty":null,"frac":0.09090909,"fracPal":null,"maxCam":11,"prixNet":186.8851,"prixBrut":287.5155,"bfa":0.06,"type":"palette"},{"section":"BLOC EMPILABLE","art":"468637","name":"BLOC EMPILABLE finition 80 x 80 x 80","poids":1160,"palQty":null,"frac":0.04545455,"fracPal":null,"maxCam":22,"prixNet":99.9623,"prixBrut":153.7882,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"263971","name":"DELTA 15/50","poids":8,"palQty":60,"frac":0.00030303,"fracPal":0.018182,"maxCam":3300,"prixNet":8.1578,"prixBrut":12.5504,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260614","name":"DELTA 25/50","poids":13,"palQty":60,"frac":0.0004902,"fracPal":0.029412,"maxCam":2040,"prixNet":8.0643,"prixBrut":14.6624,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260617","name":"DELTA 30/50","poids":16,"palQty":60,"frac":0.00059524,"fracPal":0.035714,"maxCam":1680,"prixNet":8.1132,"prixBrut":14.7512,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260621","name":"DELTA 35/50","poids":19,"palQty":60,"frac":0.00072464,"fracPal":0.043478,"maxCam":1380,"prixNet":9.8665,"prixBrut":17.9392,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260624","name":"DELTA 40/50","poids":21,"palQty":60,"frac":0.00079365,"fracPal":0.047619,"maxCam":1260,"prixNet":10.9173,"prixBrut":19.8497,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260628","name":"DELTA 50/50","poids":27,"palQty":32,"frac":0.00100806,"fracPal":0.032258,"maxCam":992,"prixNet":14.528,"prixBrut":26.4145,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260632","name":"DELTA 60/50","poids":29,"palQty":32,"frac":0.00107759,"fracPal":0.034483,"maxCam":928,"prixNet":18.4868,"prixBrut":33.6123,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260541","name":"DELTA 25/100","poids":27,"palQty":30,"frac":0.0010101,"fracPal":0.030303,"maxCam":990,"prixNet":16.2813,"prixBrut":29.6024,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260542","name":"DELTA 30/100","poids":32,"palQty":30,"frac":0.00119048,"fracPal":0.035714,"maxCam":840,"prixNet":16.6784,"prixBrut":30.3244,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260543","name":"DELTA 35/100","poids":38,"palQty":30,"frac":0.00144928,"fracPal":0.043478,"maxCam":690,"prixNet":19.4887,"prixBrut":35.434,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"260544","name":"DELTA 40/100","poids":42,"palQty":30,"frac":0.0015873,"fracPal":0.047619,"maxCam":630,"prixNet":23.0443,"prixBrut":41.8988,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"444857","name":"DELTA 45/100","poids":50,"palQty":20,"frac":0.00185185,"fracPal":0.037037,"maxCam":540,"prixNet":24.6939,"prixBrut":44.8979,"bfa":0.06,"type":"palette"},{"section":"Deux pentes","art":"444858","name":"DELTA 50/100","poids":54,"palQty":20,"frac":0.002,"fracPal":0.04,"maxCam":500,"prixNet":27.0032,"prixBrut":49.0967,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260664","name":"IOTA 18/50","poids":10,"palQty":60,"frac":0.00037037,"fracPal":0.022222,"maxCam":2700,"prixNet":7.3129,"prixBrut":13.2961,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260666","name":"IOTA 25/50","poids":13,"palQty":60,"frac":0.0004902,"fracPal":0.029412,"maxCam":2040,"prixNet":8.1865,"prixBrut":14.8845,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260668","name":"IOTA 30/50","poids":16,"palQty":60,"frac":0.00059524,"fracPal":0.035714,"maxCam":1680,"prixNet":8.4186,"prixBrut":15.3066,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260669","name":"IOTA 35/50","poids":19,"palQty":60,"frac":0.00072464,"fracPal":0.043478,"maxCam":1380,"prixNet":10.0193,"prixBrut":18.2169,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260671","name":"IOTA 40/50","poids":22,"palQty":60,"frac":0.00083333,"fracPal":0.05,"maxCam":1200,"prixNet":11.4183,"prixBrut":20.7606,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260672","name":"IOTA 50/40","poids":25,"palQty":40,"frac":0.00092593,"fracPal":0.037037,"maxCam":1080,"prixNet":12.3225,"prixBrut":22.4045,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260545","name":"IOTA 20/100","poids":22,"palQty":30,"frac":0.00083333,"fracPal":0.025,"maxCam":1200,"prixNet":15.9942,"prixBrut":29.0803,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260546","name":"IOTA 25/100","poids":26,"palQty":30,"frac":0.00098039,"fracPal":0.029412,"maxCam":1020,"prixNet":16.9839,"prixBrut":30.8798,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260547","name":"IOTA 30/100","poids":33,"palQty":30,"frac":0.00123457,"fracPal":0.037037,"maxCam":810,"prixNet":18.8595,"prixBrut":34.2899,"bfa":0.06,"type":"palette"},{"section":"Une pente","art":"260549","name":"IOTA 40/100","poids":44,"palQty":30,"frac":0.00166667,"fracPal":0.05,"maxCam":600,"prixNet":22.0913,"prixBrut":40.166,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260555","name":"COUVRE-MUR PLAT 25/100","poids":27,"palQty":30,"frac":0.0010101,"fracPal":0.030303,"maxCam":990,"prixNet":16.9289,"prixBrut":30.7798,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260556","name":"COUVRE-MUR PLAT 30/100","poids":32,"palQty":30,"frac":0.00119048,"fracPal":0.035714,"maxCam":840,"prixNet":17.381,"prixBrut":31.6018,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260557","name":"COUVRE-MUR PLAT 35/100","poids":38,"palQty":30,"frac":0.00144928,"fracPal":0.043478,"maxCam":690,"prixNet":19.4337,"prixBrut":35.3341,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260558","name":"COUVRE-MUR PLAT 40/100","poids":44,"palQty":30,"frac":0.00166667,"fracPal":0.05,"maxCam":600,"prixNet":23.9424,"prixBrut":43.5317,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260559","name":"COUVRE-MUR PLAT 50/100","poids":60,"palQty":20,"frac":0.00217391,"fracPal":0.043478,"maxCam":460,"prixNet":30.6566,"prixBrut":55.7392,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260513","name":"CHAPITEAU 40/40","poids":15,"palQty":10,"frac":0.00055556,"fracPal":0.005556,"maxCam":1800,"prixNet":16.2236,"prixBrut":24.9593,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260516","name":"CHAPITEAU 50/50","poids":23,"palQty":10,"frac":0.0008547,"fracPal":0.008547,"maxCam":1170,"prixNet":17.1694,"prixBrut":26.4145,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260519","name":"CHAPITEAU 60/60","poids":36,"palQty":10,"frac":0.00133333,"fracPal":0.013333,"maxCam":750,"prixNet":17.5954,"prixBrut":27.0698,"bfa":0.06,"type":"palette"},{"section":"couvre mur plat","art":"260521","name":"CHAPITEAU 70/70","poids":50,"palQty":10,"frac":0.00192308,"fracPal":0.019231,"maxCam":520,"prixNet":26.0212,"prixBrut":40.0327,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"530327","name":"TIRA TREK 1A 20/20","poids":72,"palQty":9,"frac":0.00268817,"fracPal":0.024194,"maxCam":372,"prixNet":175.4289,"prixBrut":261.8342,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"530328","name":"TIRA TREK 1B 30/30","poids":96,"palQty":4,"frac":0.00362319,"fracPal":0.014493,"maxCam":276,"prixNet":256.1402,"prixBrut":382.2988,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"327560","name":"TIRA TREK 2B 20/40","poids":104,"palQty":1,"frac":0.00390625,"fracPal":0.003906,"maxCam":256,"prixNet":320.7167,"prixBrut":478.6816,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"262872","name":"VENTILOR 20/20","poids":50,"palQty":9,"frac":0.00185185,"fracPal":0.016667,"maxCam":540,"prixNet":51.2846,"prixBrut":76.5442,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"262573","name":"REGISTRE VISTOP 120","poids":3,"palQty":50,"frac":0.00016667,"fracPal":0.008333,"maxCam":6000,"prixNet":13.6789,"prixBrut":20.4162,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"262574","name":"REGISTRE VISTOP 165","poids":5,"palQty":50,"frac":0.00016667,"fracPal":0.008333,"maxCam":6000,"prixNet":19.6476,"prixBrut":29.3247,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"262572","name":"REGISTRE 25/23","poids":7,"palQty":50,"frac":0.005,"fracPal":0.25,"maxCam":200,"prixNet":13.6789,"prixBrut":20.4162,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"260519","name":"DALLE CHEMINÉE PLEINE 60/60 - CHAPITEAU 60/60","poids":35,"palQty":10,"frac":0.005,"fracPal":0.05,"maxCam":200,"prixNet":17.5954,"prixBrut":27.0698,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"260521","name":"DALLE CHEMINÉE PLEINE 70/70 - CHAPITEAU 70/70","poids":49,"palQty":10,"frac":0.005,"fracPal":0.05,"maxCam":200,"prixNet":26.0212,"prixBrut":40.0327,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"260633","name":"DALLE CHEMINEE 60/60 T 20/20","poids":33,"palQty":10,"frac":0.00125,"fracPal":0.0125,"maxCam":800,"prixNet":18.2633,"prixBrut":27.2587,"bfa":0.06,"type":"palette"},{"section":"ASPIRATEURS DE FUMEE","art":"260634","name":"DALLE CHEMINEE 70/70 T 20/20","poids":47,"palQty":10,"frac":0.00178571,"fracPal":0.017857,"maxCam":560,"prixNet":26.5168,"prixBrut":39.5773,"bfa":0.06,"type":"palette"},{"section":"BORDURES","art":"260896","name":"BORDURE 15/5","poids":17,"palQty":48,"frac":0.00065104,"fracPal":0.03125,"maxCam":1536,"prixNet":2.0144,"prixBrut":3.0991,"bfa":0.06,"type":"palette"},{"section":"BORDURES","art":"260898","name":"BORDURE 20/5","poids":22,"palQty":60,"frac":0.00083333,"fracPal":0.05,"maxCam":1200,"prixNet":2.231,"prixBrut":3.4323,"bfa":0.06,"type":"palette"},{"section":"BORDURES","art":"260901","name":"BORDURE 25/5","poids":27,"palQty":40,"frac":0.001,"fracPal":0.04,"maxCam":1000,"prixNet":4.1877,"prixBrut":6.4426,"bfa":0.06,"type":"palette"},{"section":"BORDURES","art":"260905","name":"BORDURE 30/5","poids":32,"palQty":40,"frac":0.001,"fracPal":0.04,"maxCam":1000,"prixNet":5.0469,"prixBrut":7.7644,"bfa":0.06,"type":"palette"},{"section":"BORDURES","art":"260908","name":"BORDURE 40/5","poids":45,"palQty":28,"frac":0.0015,"fracPal":0.042,"maxCam":667,"prixNet":8.0721,"prixBrut":12.4186,"bfa":0.06,"type":"palette"},{"section":"L ELEMENT","art":"260688","name":"L-ELEMENT 40","poids":34,"palQty":24,"frac":0.00166667,"fracPal":0.04,"maxCam":600,"prixNet":10.9385,"prixBrut":16.8284,"bfa":0.06,"type":"palette"},{"section":"L ELEMENT","art":"260689","name":"L-ELEMENT 50","poids":66,"palQty":16,"frac":0.0025,"fracPal":0.04,"maxCam":400,"prixNet":13.7038,"prixBrut":21.0827,"bfa":0.06,"type":"palette"},{"section":"L ELEMENT","art":"260690","name":"L-ELEMENT 60","poids":66,"palQty":16,"frac":0.0025,"fracPal":0.04,"maxCam":400,"prixNet":14.8878,"prixBrut":22.9044,"bfa":0.06,"type":"palette"},{"section":"L ELEMENT","art":"260691","name":"L-ELEMENT 80","poids":107,"palQty":8,"frac":0.00403226,"fracPal":0.032258,"maxCam":248,"prixNet":35.5229,"prixBrut":54.6506,"bfa":0.06,"type":"palette"},{"section":"L ELEMENT","art":"260685","name":"L-ELEMENT 100","poids":117,"palQty":8,"frac":0.00446429,"fracPal":0.035714,"maxCam":224,"prixNet":38.1149,"prixBrut":58.6383,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454564","name":"PIQUET A FILS 150","poids":34,"palQty":null,"frac":0.00125926,"fracPal":null,"maxCam":794,"prixNet":17.3138,"prixBrut":26.6366,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454579","name":"PIQUET A FILS 200","poids":45,"palQty":null,"frac":0.00166667,"fracPal":null,"maxCam":600,"prixNet":19.5737,"prixBrut":30.1134,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454580","name":"PIQUET A FILS 250","poids":62,"palQty":null,"frac":0.0022963,"fracPal":null,"maxCam":435,"prixNet":22.5267,"prixBrut":34.6565,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454605","name":"COIN A FIL 250","poids":60,"palQty":null,"frac":0.00222222,"fracPal":null,"maxCam":450,"prixNet":28.375,"prixBrut":43.6538,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454600","name":"POUSSARD 200","poids":36,"palQty":null,"frac":0.00133333,"fracPal":null,"maxCam":750,"prixNet":38.5698,"prixBrut":59.3381,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454602","name":"POUSSARD 250","poids":45,"palQty":null,"frac":0.00166667,"fracPal":null,"maxCam":600,"prixNet":45.3422,"prixBrut":69.7573,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454559","name":"INTERMEDIAIRE 80","poids":44,"palQty":null,"frac":0.00162963,"fracPal":null,"maxCam":614,"prixNet":20.6712,"prixBrut":31.8018,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454558","name":"INTERMEDIAIRE 160","poids":70,"palQty":null,"frac":0.00259259,"fracPal":null,"maxCam":386,"prixNet":27.6241,"prixBrut":42.4986,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454562","name":"INTERMEDIAIRE 200","poids":83,"palQty":null,"frac":0.00307407,"fracPal":null,"maxCam":325,"prixNet":30.5194,"prixBrut":46.9529,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454563","name":"INTERMEDIAIRE 240","poids":96,"palQty":null,"frac":0.00355556,"fracPal":null,"maxCam":281,"prixNet":32.3749,"prixBrut":49.8076,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454560","name":"COIN 80 2R","poids":44,"palQty":null,"frac":0.00162963,"fracPal":null,"maxCam":614,"prixNet":37.003,"prixBrut":56.9277,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456430","name":"COIN 160 2R","poids":70,"palQty":null,"frac":0.00259259,"fracPal":null,"maxCam":386,"prixNet":45.6888,"prixBrut":70.2905,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454978","name":"COIN 200 2R","poids":83,"palQty":null,"frac":0.00307407,"fracPal":null,"maxCam":325,"prixNet":49.6887,"prixBrut":76.4442,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"454980","name":"COIN 240 2R","poids":96,"palQty":null,"frac":0.00355556,"fracPal":null,"maxCam":281,"prixNet":54.2013,"prixBrut":83.3866,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456435","name":"COIN 80 3R","poids":44,"palQty":null,"frac":0.00162963,"fracPal":null,"maxCam":614,"prixNet":37.8189,"prixBrut":58.1829,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456437","name":"COIN 160 3R","poids":70,"palQty":null,"frac":0.00259259,"fracPal":null,"maxCam":386,"prixNet":46.7357,"prixBrut":71.9011,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456438","name":"COIN 200 3R","poids":83,"palQty":null,"frac":0.00307407,"fracPal":null,"maxCam":325,"prixNet":51.1905,"prixBrut":78.7546,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456439","name":"COIN 240 3R","poids":96,"palQty":null,"frac":0.00355556,"fracPal":null,"maxCam":281,"prixNet":51.8909,"prixBrut":79.8321,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456431","name":"ABOUT 80","poids":44,"palQty":null,"frac":0.00162963,"fracPal":null,"maxCam":614,"prixNet":20.3246,"prixBrut":31.2686,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456432","name":"ABOUT 160","poids":70,"palQty":null,"frac":0.00266667,"fracPal":null,"maxCam":375,"prixNet":27.5663,"prixBrut":42.4098,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456433","name":"ABOUT 200","poids":83,"palQty":null,"frac":0.0027,"fracPal":null,"maxCam":370,"prixNet":30.2306,"prixBrut":46.5086,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"456434","name":"ABOUT 240","poids":96,"palQty":null,"frac":0.00363636,"fracPal":null,"maxCam":275,"prixNet":32.5482,"prixBrut":50.0742,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"523189","name":"PLAQUE BETON 200 x 30 x 3,5","poids":47,"palQty":25,"frac":0.00181818,"fracPal":0.045455,"maxCam":550,"prixNet":18.4401,"prixBrut":28.3694,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"523191","name":"PLAQUE BETON 200 x 40 x 3,5","poids":63,"palQty":20,"frac":0.00238095,"fracPal":0.047619,"maxCam":420,"prixNet":11.1656,"prixBrut":31.9017,"bfa":0.06,"type":"palette"},{"section":"CLOTURES","art":"523192","name":"PLAQUE BETON  200 x 50 x 3,5","poids":79,"palQty":25,"frac":0.00307692,"fracPal":0.076923,"maxCam":325,"prixNet":26.4617,"prixBrut":40.7103,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"263898","name":"DALLE ANTIDERAPANTE","poids":11,"palQty":96,"frac":0.00042105,"fracPal":0.040421,"maxCam":2375,"prixNet":5.6172,"prixBrut":8.6419,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"263652","name":"DALLE 30/30/3","poids":6,"palQty":136,"frac":0.00022401,"fracPal":0.030466,"maxCam":4464,"prixNet":1.1841,"prixBrut":1.8217,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"263896","name":"DALLE 30/30/4","poids":8,"palQty":120,"frac":0.00030637,"fracPal":0.036765,"maxCam":3264,"prixNet":1.2274,"prixBrut":1.8883,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"263897","name":"DALLE 30/30/5","poids":11,"palQty":96,"frac":0.00041118,"fracPal":0.039474,"maxCam":2432,"prixNet":1.444,"prixBrut":2.2216,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"263899","name":"DALLE 30/30/6","poids":13,"palQty":80,"frac":0.00048828,"fracPal":0.039062,"maxCam":2048,"prixNet":1.639,"prixBrut":2.5215,"bfa":0.06,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"253645","name":"DALLE GAZON 60 x 40 x 10","poids":35,"palQty":40,"frac":0.00131579,"fracPal":0.052632,"maxCam":760,"prixNet":3.7299,"prixBrut":5.9205,"bfa":0.03,"type":"palette"},{"section":"DALLES ET EVACUATION D'EAU","art":"253644","name":"DALLE GAZON 60 x 40 x 12","poids":42,"palQty":40,"frac":0.0015625,"fracPal":0.0625,"maxCam":640,"prixNet":4.2617,"prixBrut":6.7647,"bfa":0.03,"type":"palette"},{"section":"couvercle standard","art":"262548","name":"FOSSE SEPTIQUE 1500 (2000) pas CE","poids":1900,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":262.0494,"prixBrut":391.1185,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"265009","name":"FOSSE SEPTIQUE 2000 (2400)","poids":2100,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":293.1506,"prixBrut":437.5381,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"515318","name":"FOSSE SEPTIQUE 3000 (3700)","poids":3000,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":468.2758,"prixBrut":780.4596,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262553","name":"FOSSE SEPTIQUE 4200 (5200)","poids":4220,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":829.7299,"prixBrut":1238.4029,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262554","name":"FOSSE SEPTIQUE 6500 (7500)","poids":5200,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1389.6483,"prixBrut":2074.1019,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262555","name":"FOSSE SEPTIQUE 8650(10000)","poids":5900,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":1659.4599,"prixBrut":2476.8058,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262534","name":"FOSSE SEPTIQUE 13100 (15000)","poids":9500,"palQty":null,"frac":0.33333333,"fracPal":null,"maxCam":3,"prixNet":2055.9218,"prixBrut":3068.54,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262536","name":"FOSSE SEPTIQUE 17500 (20000)","poids":11300,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":2362.6612,"prixBrut":3526.36,"bfa":0.1525,"type":"palette"},{"section":"couvercle standard","art":"262537","name":"FOSSE SEPTIQUE 26200 (2x15000)","poids":18100,"palQty":null,"frac":0.66666667,"fracPal":null,"maxCam":1,"prixNet":4773.2944,"prixBrut":7124.32,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"444883","name":"FOSSE SEPTIQUE 4200 (5200) RENF","poids":4500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1179.531,"prixBrut":1760.494,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"366057","name":"FOSSE SEPTIQUE 6500 (7500) RENF","poids":5600,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":1969.8691,"prixBrut":2940.1031,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"441390","name":"FOSSE SEPTIQUE 8650(10000) RENF","poids":6200,"palQty":null,"frac":0.2,"fracPal":null,"maxCam":5,"prixNet":2354.2915,"prixBrut":3513.8679,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"443263","name":"FOSSE SEPTIQUE 17500 (20000) RENF","poids":11800,"palQty":null,"frac":0.5,"fracPal":null,"maxCam":2,"prixNet":2763.2944,"prixBrut":4124.32,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"514878","name":"SANICLAIR 3/7","poids":1950,"palQty":null,"frac":0.11111111,"fracPal":null,"maxCam":9,"prixNet":787.9491,"prixBrut":1176.0434,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262582","name":"SANICLAIR 8/12","poids":2000,"palQty":null,"frac":0.11111111,"fracPal":null,"maxCam":9,"prixNet":1018.0265,"prixBrut":1519.4426,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262579","name":"SANICLAIR 13/28","poids":4500,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":2046.6955,"prixBrut":3054.7694,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"262580","name":"SANICLAIR 29/56","poids":8800,"palQty":null,"frac":0.33333333,"fracPal":null,"maxCam":3,"prixNet":3270.4558,"prixBrut":4881.2773,"bfa":0.1525,"type":"palette"},{"section":"DEGRAISSEUR","art":"262586","name":"SEPARATEUR A GRAISSES 560","poids":850,"palQty":null,"frac":0.03703704,"fracPal":null,"maxCam":27,"prixNet":295.547,"prixBrut":441.1149,"bfa":0.1525,"type":"citerne"},{"section":"DEGRAISSEUR","art":"262587","name":"SEPARATEUR A GRAISSES 800","poids":1400,"palQty":null,"frac":0.05555556,"fracPal":null,"maxCam":18,"prixNet":1063.1043,"prixBrut":1586.7228,"bfa":0.1525,"type":"citerne"},{"section":"DEGRAISSEUR","art":"262585","name":"SEPARATEUR A GRAISSES 2000","poids":4000,"palQty":null,"frac":0.16666667,"fracPal":null,"maxCam":6,"prixNet":2175.6326,"prixBrut":3247.2129,"bfa":0.1525,"type":"citerne"},{"section":"SEPARATEUR","art":"497409","name":"SEPARATEUR HYDROCARBURES SOC 3/0.6 E B125","poids":2900,"palQty":null,"frac":0.11111111,"fracPal":null,"maxCam":9,"prixNet":3939.1056,"prixBrut":5627.2936,"bfa":0.1525,"type":"citerne"},{"section":"SEPARATEUR","art":"502345","name":"SEPARATEUR HYDROCARBURES SOC 3-6/1.2 E B125","poids":3480,"palQty":null,"frac":0.14285714,"fracPal":null,"maxCam":7,"prixNet":4313.7673,"prixBrut":6636.5651,"bfa":0.1525,"type":"citerne"},{"section":"couvercle renforcé","art":"339134","name":"PERFORATION 110","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":88.5852,"prixBrut":132.2167,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163698","name":"PERFORATION 125","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":88.5852,"prixBrut":132.2167,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163700","name":"PERFORATION 160","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":98.3792,"prixBrut":146.8346,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163701","name":"PERFORATION 200","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":98.3792,"prixBrut":146.8346,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163702","name":"PERFORATION 250","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":118.0342,"prixBrut":176.1705,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163703","name":"PERFORATION 315","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":137.5032,"prixBrut":205.2286,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"163704","name":"PERFORATION 400","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":144.4989,"prixBrut":215.67,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154741","name":"JOINT 110","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":35.4103,"prixBrut":52.8511,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154743","name":"JOINT 125","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":47.2732,"prixBrut":70.5571,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154746","name":"JOINT 160","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":57.1268,"prixBrut":85.2638,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154748","name":"JOINT 200","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":59.0171,"prixBrut":88.0852,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154750","name":"JOINT 250","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":68.8707,"prixBrut":102.792,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154752","name":"JOINT 315","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":74.7724,"prixBrut":111.6006,"bfa":0.1525,"type":"palette"},{"section":"couvercle renforcé","art":"154754","name":"JOINT 400","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":81.0983,"prixBrut":121.0422,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"263124","name":"MOUSSE FILTRE A EAU","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":23.7469,"prixBrut":36.5337,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"260681","name":"PLAQUE PERFO FILTRE A EAU","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":9.3789,"prixBrut":14.4291,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"479115","name":"FILTRE EN LIGNE TRIDENT 325","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":417.3435,"prixBrut":642.067,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"525712","name":"FILTRE A COKES 70/70/50 B125","poids":300,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":239.2886,"prixBrut":368.1363,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"315725","name":"FILTRE A EAU TRIDENT 150","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":387.64,"prixBrut":596.3693,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"262543","name":"FILTRE A EAU 1500 - 860","poids":445,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":2238.2603,"prixBrut":3443.4774,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"453940","name":"FILTRE EN LIGNE C2000 (2000m²)","poids":3460,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":4086.5774,"prixBrut":6287.0422,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"444886","name":"FILTRE EN LIGNE C3000 (3000m²)","poids":3500,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":4447.5825,"prixBrut":6842.4346,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366049","name":"PUTEC 130-15 (3000-5200)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":145.5861,"prixBrut":223.9787,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366051","name":"PUTEC 195-15 (7500-10000)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":158.7412,"prixBrut":244.2172,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366053","name":"PUTEC  220-15 (15000-20000)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":178.6181,"prixBrut":274.7971,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366050","name":"PUTEC 140-30 (3000-5200 RENF)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":171.8962,"prixBrut":264.4557,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366052","name":"PUTEC 195-30 (7500-10000 RENF)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":185.2245,"prixBrut":284.9607,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"366054","name":"PUTEC  225-30 (15000-20000 RENF)","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":198.495,"prixBrut":305.377,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"284939","name":"ASPIRATION FLOTTANTE 140","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":155.7592,"prixBrut":239.6296,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"284936","name":"ASPIRATION FLOTTANTE 210","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":161.6075,"prixBrut":248.627,"bfa":0.1525,"type":"palette"},{"section":"FILTRES A EAU DE PLUIE et ACCESSOIRES","art":"300345","name":"EPOXY 10 kg","poids":10,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":357.395,"prixBrut":549.8385,"bfa":0.1525,"type":"palette"},{"section":"MARCHES D'ESCALIERS","art":"260795","name":"PLAQUES DE MARCHE 80","poids":30,"palQty":20,"frac":NaN,"fracPal":0.05,"maxCam":1,"prixNet":21.7469,"prixBrut":33.4568,"bfa":0.06,"type":"palette"},{"section":"SEPARATEUR","art":"329255","name":"FILTRE FC 3-6 EKOTEK","poids":0,"palQty":null,"frac":NaN,"fracPal":null,"maxCam":1,"prixNet":893.0861,"prixBrut":1373.9785,"bfa":0.1525,"type":"palette"}];
+var SEC_MAP = {
+  "LINTEAU ARME CREUX":         {id:"construction", icon:"🏗",  label:"Construction"},
+  "PRE LINTEAU ARME CREUX":     {id:"construction", icon:"🏗",  label:"Construction"},
+  "ASSELETS":                   {id:"construction", icon:"🏗",  label:"Construction"},
+  "DISTANCEURS":                {id:"construction", icon:"🏗",  label:"Construction"},
+  "BLOC EMPILABLE":             {id:"construction", icon:"🏗",  label:"Construction"},
+  "MARCHES D'ESCALIERS":        {id:"construction", icon:"🏗",  label:"Construction"},
+  "BORDURES":                   {id:"amenagement",  icon:"🛤",  label:"Aménagement"},
+  "L ELEMENT":                  {id:"amenagement",  icon:"🛤",  label:"Aménagement"},
+  "CLOTURES":                   {id:"amenagement",  icon:"🛤",  label:"Aménagement"},
+  "DALLES ET EVACUATION D'EAU": {id:"amenagement",  icon:"🛤",  label:"Aménagement"},
+  "TRADIVIN":                   {id:"amenagement",  icon:"🛤",  label:"Aménagement"},
+  "CHAMBRES DE VISITE/REHAUSSE et COUVERCLE": {id:"regards",      icon:"🔲", label:"Regards"},
+  "CHAMBRE DE VISITE 100-E116/H50":           {id:"regards",      icon:"🔲", label:"Regards"},
+  "ANNEAU DE PLUIE/PUITS D'INFILTRATION et BAC D'INFILTRATION": {id:"infiltration", icon:"🌀", label:"Infiltration"},
+  "couvercle standard":         {id:"__mixed__", icon:"", label:""},
+  "couvercle renforcé":         {id:"__mixed__", icon:"", label:""},
+  "COMBI":                      {id:"__mixed__", icon:"", label:""},
+  "CITERNE avec FILTRE INTEGRE":{id:"citernes",    icon:"💧", label:"Citernes"},
+  "FILTRES A EAU DE PLUIE et ACCESSOIRES": {id:"filtres", icon:"🔵", label:"Filtres & Accessoires"},
+  "FOSSE DE GRAISSAGE/DEBOURBEUR": {id:"eauxusees", icon:"♻️",  label:"Eaux usées"},
+  "DEGRAISSEUR":                   {id:"eauxusees", icon:"♻️",  label:"Eaux usées"},
+  "SEPARATEUR":                    {id:"eauxusees", icon:"♻️",  label:"Eaux usées"},
+  "Deux pentes":        {id:"cheminee",  icon:"🏛", label:"Cheminée"},
+  "Une pente":          {id:"cheminee",  icon:"🏛", label:"Cheminée"},
+  "couvre mur plat":    {id:"cheminee",  icon:"🏛", label:"Cheminée"},
+  "ASPIRATEURS DE FUMEE":{id:"cheminee", icon:"🏛", label:"Cheminée"},
+  "CAVES":              {id:"caves",     icon:"🏚",  label:"Caves"}
+};
+var _FT='https://www.remacle.be/sites/default/files/documents/technical/';
+var _POSE='https://www.remacle.be/sites/default/files/documents/placement/';
+var FT_MAP={
+ // Fosses septiques (pose 11)
+ "262548":"262548.pdf,11.pdf","265009":"265009.pdf,11.pdf","515318":"515318.pdf,11.pdf",
+ "262553":"262553.pdf,11.pdf","262554":"262554.pdf,11.pdf","262555":"262555.pdf,11.pdf",
+ "262534":"262534.pdf,11.pdf","262536":"262536.pdf,11.pdf","262537":"262537.pdf,11.pdf",
+ "525692":"525692.pdf,11.pdf","444883":"444883.pdf,11.pdf","366057":"366057.pdf,11.pdf",
+ "441390":"441390.pdf,11.pdf","443263":"443263.pdf,11.pdf","514878":"514878.pdf,11.pdf",
+ "262582":"262582.pdf,11.pdf","262579":"262579.pdf,11.pdf","262580":"262580.pdf,11.pdf",
+ // Dégraisseurs (pose 13)
+ "262586":"262586.pdf,13.pdf","262587":"262587.pdf,13.pdf","262585":"262585.pdf,13.pdf",
+ // Séparateurs (pose 14)
+ "497409":"497409.pdf,14.pdf","502345":"502345.pdf,14.pdf","329255":"329255.pdf,14.pdf",
+ // Fosses de graissage (pose 15)
+ "455230":"455230.pdf,15.pdf","455231":"455231.pdf,15.pdf",
+ // Chambres de visite / Rehausses / Couvercles (pose 50)
+ "260525":"260525.pdf,50.pdf","260526":"260526.pdf,50.pdf","260527":"260527.pdf,50.pdf",
+ "260528":"260528.pdf,50.pdf","260529":"260529.pdf,50.pdf","260530":"260530.pdf,50.pdf",
+ "474498":"474498.pdf,50.pdf","260592":"260592.pdf,50.pdf","260594":"260594.pdf,50.pdf",
+ "260596":"260596.pdf,50.pdf","260597":"260597.pdf,50.pdf","260601":"260601.pdf,50.pdf",
+ "260602":"260602.pdf,50.pdf","273889":"273889.pdf,50.pdf",
+ "260845":"260845.pdf,50.pdf","260846":"260846.pdf,50.pdf","260847":"260847.pdf,50.pdf",
+ "260848":"260848.pdf,50.pdf","260849":"260849.pdf,50.pdf","260851":"260851.pdf,50.pdf",
+ "260852":"260852.pdf,50.pdf","474502":"474502.pdf,50.pdf","444891":"444891.pdf,50.pdf",
+ "315456":"315456.pdf,50.pdf","315455":"315455.pdf,50.pdf",
+ "528957":"528957.pdf,50.pdf","528958":"528958.pdf,50.pdf",
+ // Citernes eau de pluie standard (pose 31)
+ "495322":"495322.pdf,31.pdf","262462":"262462.pdf,31.pdf","262022":"262022.pdf,31.pdf",
+ "262444":"262444.pdf,31.pdf","262450":"262450.pdf,31.pdf","262454":"262454.pdf,31.pdf",
+ "262463":"262463.pdf,31.pdf","262466":"262466.pdf,31.pdf","262445":"262445.pdf,31.pdf",
+ "262456":"262456.pdf,31.pdf","262468":"262468.pdf,31.pdf","262469":"262469.pdf,31.pdf",
+ "262570":"262570.pdf,31.pdf",
+ // Perforations / Joints (pose 31)
+ "163698":"163698.pdf,31.pdf","163700":"163700.pdf,31.pdf","163701":"163701.pdf,31.pdf",
+ "163702":"163702.pdf,31.pdf","163703":"163703.pdf,31.pdf","163704":"163704.pdf,31.pdf",
+ "154741":"154741.pdf,31.pdf","154743":"154743.pdf,31.pdf","154746":"154746.pdf,31.pdf",
+ "154748":"154748.pdf,31.pdf","154750":"154750.pdf,31.pdf","154752":"154752.pdf,31.pdf","154754":"154754.pdf,31.pdf",
+ // Tempo+ renforcé (pose 32)
+ "439732":"439732.pdf,32.pdf","439733":"439733.pdf,32.pdf",
+ "439734":"439734.pdf,32.pdf","471983":"471983.pdf,32.pdf",
+ // Combi / Kit (pose 312)
+ "443826":"443826.pdf,312.pdf","443078":"443078.pdf,312.pdf",
+ // Filtres eau de pluie (pose 40)
+ "262543":"262543.pdf,40.pdf","262544":"262544.pdf,40.pdf","262545":"262545.pdf,40.pdf",
+ "262546":"262546.pdf,40.pdf","262530":"262530.pdf,40.pdf",
+ "453940":"453940.pdf,40.pdf","444886":"444886.pdf,40.pdf",
+ // Anneaux / Puits infiltration (pose 501)
+ "260916":"260916.pdf,501.pdf","260914":"260914.pdf,501.pdf","260919":"260919.pdf,501.pdf",
+ "260917":"260917.pdf,501.pdf","260918":"260918.pdf,501.pdf","260913":"260913.pdf,501.pdf",
+ "260564":"260564.pdf,501.pdf","517806":"517806.pdf,501.pdf","517807":"517807.pdf,501.pdf",
+ "262023":"262023.pdf,501.pdf","262451":"262451.pdf,501.pdf","262464":"262464.pdf,501.pdf",
+ "262950":"262950.pdf,501.pdf","262951":"262951.pdf,501.pdf","262945":"262945.pdf,501.pdf",
+ "441211":"441211.pdf,501.pdf","461281":"461281.pdf,501.pdf","515352":"515352.pdf,501.pdf",
+ // Linteaux armés creux (pose 9)
+ "444870":"444870.pdf,9.pdf","444871":"444871.pdf,9.pdf","444872":"444872.pdf,9.pdf",
+ "444873":"444873.pdf,9.pdf","444874":"444874.pdf,9.pdf","444876":"444876.pdf,9.pdf",
+ "444877":"444877.pdf,9.pdf","444878":"444878.pdf,9.pdf","444879":"444879.pdf,9.pdf",
+ "450558":"450558.pdf,9.pdf","444859":"444859.pdf,9.pdf","444861":"444861.pdf,9.pdf",
+ "444863":"444863.pdf,9.pdf","444865":"444865.pdf,9.pdf","444866":"444866.pdf,9.pdf",
+ "444868":"444868.pdf,9.pdf","444869":"444869.pdf,9.pdf",
+ "260386":"260386.pdf,9.pdf","260387":"260387.pdf,9.pdf","260388":"260388.pdf,9.pdf",
+ "260389":"260389.pdf,9.pdf","260390":"260390.pdf,9.pdf","260391":"260391.pdf,9.pdf",
+ "260392":"260392.pdf,9.pdf","260393":"260393.pdf,9.pdf","260394":"260394.pdf,9.pdf",
+ "260396":"260396.pdf,9.pdf","260398":"260398.pdf,9.pdf",
+ "260411":"260411.pdf,9.pdf","260412":"260412.pdf,9.pdf","260413":"260413.pdf,9.pdf",
+ "260414":"260414.pdf,9.pdf","260415":"260415.pdf,9.pdf","260416":"260416.pdf,9.pdf",
+ "260417":"260417.pdf,9.pdf","260418":"260418.pdf,9.pdf","260419":"260419.pdf,9.pdf",
+ "260421":"260421.pdf,9.pdf","260423":"260423.pdf,9.pdf",
+ "260448":"260448.pdf,9.pdf","260449":"260449.pdf,9.pdf","260450":"260450.pdf,9.pdf",
+ "260451":"260451.pdf,9.pdf","260452":"260452.pdf,9.pdf","260453":"260453.pdf,9.pdf",
+ "260454":"260454.pdf,9.pdf","260455":"260455.pdf,9.pdf","260456":"260456.pdf,9.pdf",
+ "260458":"260458.pdf,9.pdf","260460":"260460.pdf,9.pdf",
+ // Prélinteaux (pose 10)
+ "260399":"260399.pdf,10.pdf","260400":"260400.pdf,10.pdf","260401":"260401.pdf,10.pdf",
+ "260402":"260402.pdf,10.pdf","260403":"260403.pdf,10.pdf","260404":"260404.pdf,10.pdf",
+ "260405":"260405.pdf,10.pdf","260406":"260406.pdf,10.pdf","260407":"260407.pdf,10.pdf",
+ "260409":"260409.pdf,10.pdf","260410":"260410.pdf,10.pdf",
+ "260461":"260461.pdf,10.pdf","260462":"260462.pdf,10.pdf","260463":"260463.pdf,10.pdf",
+ "260464":"260464.pdf,10.pdf","260465":"260465.pdf,10.pdf","260466":"260466.pdf,10.pdf",
+ "260467":"260467.pdf,10.pdf","260468":"260468.pdf,10.pdf","260469":"260469.pdf,10.pdf",
+ "260471":"260471.pdf,10.pdf","260472":"260472.pdf,10.pdf",
+ "260424":"260424.pdf,10.pdf","260425":"260425.pdf,10.pdf","260426":"260426.pdf,10.pdf",
+ "260427":"260427.pdf,10.pdf","260428":"260428.pdf,10.pdf","260429":"260429.pdf,10.pdf",
+ "260430":"260430.pdf,10.pdf","260431":"260431.pdf,10.pdf","260432":"260432.pdf,10.pdf",
+ "260434":"260434.pdf,10.pdf","260435":"260435.pdf,10.pdf",
+ // L-éléments / Bordures (pose 160)
+ "260685":"260685.pdf,160.pdf","260688":"260688.pdf,160.pdf","260689":"260689.pdf,160.pdf",
+ "260690":"260690.pdf,160.pdf","260691":"260691.pdf,160.pdf",
+ "260905":"260905.pdf,160.pdf","260908":"260908.pdf,160.pdf",
+ // FT seule (sans fiche de pose)
+ "260382":"260382.pdf,","453291":"453291.pdf,",
+ "260614":"260614.pdf,","260617":"260617.pdf,","260621":"260621.pdf,","260624":"260624.pdf,",
+ "260628":"260628.pdf,","260632":"260632.pdf,",
+ "260541":"260541.pdf,","260542":"260542.pdf,","260543":"260543.pdf,","260544":"260544.pdf,",
+ "444857":"444857.pdf,","444858":"444858.pdf,",
+ "260664":"260664.pdf,","260666":"260666.pdf,","260668":"260668.pdf,","260669":"260669.pdf,",
+ "260671":"260671.pdf,","260672":"260672.pdf,",
+ "260545":"260545.pdf,","260546":"260546.pdf,","260547":"260547.pdf,","260549":"260549.pdf,",
+ "260555":"260555.pdf,","260556":"260556.pdf,","260557":"260557.pdf,","260558":"260558.pdf,","260559":"260559.pdf,",
+ "260513":"260513.pdf,","260516":"260516.pdf,","260519":"260519.pdf,","260521":"260521.pdf,",
+ "530327":"530327.pdf,","530328":"530328.pdf,","327560":"327560.pdf,",
+ "262872":"262872.pdf,","262573":"262573.pdf,","262574":"262574.pdf,","262572":"262572.pdf,",
+ "260896":"260896.pdf,","260898":"260898.pdf,","260901":"260901.pdf,",
+ "263124":"263124.pdf,","260681":"260681.pdf,","479115":"479115.pdf,","315725":"315725.pdf,",
+ "284939":"284939.pdf,","284936":"284936.pdf,","300345":"300345.pdf,",
+ "366049":"366049.pdf,","366051":"366051.pdf,","366053":"366053.pdf,",
+ "366050":"366050.pdf,","366052":"366052.pdf,","366054":"366054.pdf,",
+ "260795":"260795.pdf,","468633":"468633.pdf,","468635":"468635.pdf,",
+ "468636":"468636.pdf,","468637":"468637.pdf,",
+ "523189":"523189.pdf,","523191":"523191.pdf,","523192":"523192.pdf,",
+ "263652":"263652.pdf,","263896":"263896.pdf,","263897":"263897.pdf,",
+ "263898":"263898.pdf,","263899":"263899.pdf,",
+ "253644":"253644.pdf,","253645":"253645.pdf,",
+ "260922":"260922.pdf,","260923":"260923.pdf,","260924":"260924.pdf,",
+ "455333":"455333.pdf,","455363":"455363.pdf,","300687":"300687.pdf,",
+ "300688":"300688.pdf,","300689":"300689.pdf,","300690":"300690.pdf,",
+ "300691":"300691.pdf,","300692":"300692.pdf,","300693":"300693.pdf,","300694":"300694.pdf,"
+};
+var FIXED_ORDER = ["construction","amenagement","regards","infiltration","citernes","fosses","filtres","eauxusees","cheminee","caves","autres"];
+var EXCLUDE_SECTIONS = {"BLOC EMPILABLE":1,"MARCHES D'ESCALIERS":1};
+var currentCat = null;
+// Mapping département → zone
+var DEPT_ZONE = {
+  "08":0,"02":0,"51":0,"55":0,"54":0,"57":0,"67":0,"68":0,"10":0,"52":0,
+  "59":1,"62":1,"80":1,"60":1,"95":1,"93":1,"77":1,"89":1,"21":1,"25":1,
+  "75":2,"92":2,"91":2,"94":2,"78":2,"45":2,"28":2,"76":2,"14":2,
+  "35":3,"56":3,"22":3,"29":3,"53":3,"72":3,"49":3,"44":3,"85":3,
+  "86":4,"79":4,"17":4,"87":4,"03":4,"63":4,"71":4,"01":4,"73":4,"38":4,
+  "33":5,"40":5,"64":5,"31":5,"34":5,"13":5,"84":5,"83":5,"06":5,"69":5
+};
+var zSuggestTimer=null;
+function zSearchInput(val){clearTimeout(zSuggestTimer);if(val.length<2){document.getElementById("zsuggest").innerHTML="";return;}zSuggestTimer=setTimeout(function(){zFetchSuggest(val);},350);}
+function zSearchGo(){var val=document.getElementById("zsearch").value.trim();if(val)zFetchSuggest(val);}
+function zFetchSuggest(val){
+  var sug=document.getElementById("zsuggest");
+  sug.innerHTML='<span style="font-size:.75rem;color:var(--tx2)">Recherche...</span>';
+  if(/^\d+$/.test(val)&&val.length>=2){
+    var dept=val.slice(0,2);
+    if(val.startsWith("97"))dept=val.slice(0,3);
+    zSelectDept(dept,val+' (code postal)');return;
+  }
+  fetch('https://geo.api.gouv.fr/communes?nom='+encodeURIComponent(val)+'&fields=nom,codesPostaux,departement&limit=6&boost=population')
+    .then(function(r){return r.json();})
+    .then(function(data){
+      if(!data||!data.length){sug.innerHTML='<span style="font-size:.75rem;color:var(--re)">Aucun résultat.</span>';return;}
+      var h='<div style="display:flex;flex-direction:column;gap:4px">';
+      for(var i=0;i<data.length;i++){
+        var c=data[i],cp=c.codesPostaux&&c.codesPostaux[0]?c.codesPostaux[0]:'',dnum=c.departement?c.departement.code:'',dname=c.departement?c.departement.nom:'';
+        var dkey=dnum.length===1?'0'+dnum:dnum,zi=DEPT_ZONE[dkey];
+        var zlbl=zi!=null?ZONES[zi].label+' — '+ZONES[zi].val+' \u20ac/cam.':'Zone non couverte';
+        var safeNom=c.nom.replace(/\\/g,'\\\\').replace(/'/g,'\\\'');
+        h+='<div onclick="zSelectDept(\''+dkey+'\',\''+safeNom+(cp?' ('+cp+')':'')+'\')" '+
+          'style="cursor:pointer;padding:7px 10px;border-radius:6px;border:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;font-size:.8rem" '+
+          'onmouseover="this.style.background=\'#f0f5fb\'" onmouseout="this.style.background=\'\'">'+
+          '<span><strong>'+c.nom+'</strong>'+(cp?' '+cp:'')+(dname?' · '+dname:'')+'</span>'+
+          '<span style="font-size:.72rem;color:var(--ac);font-weight:600">'+zlbl+'</span></div>';
+      }
+      sug.innerHTML=h+'</div>';
+    })
+    .catch(function(){sug.innerHTML='<span style="font-size:.75rem;color:var(--re)">Erreur réseau. Saisissez votre code postal directement.</span>';});
+}
+function zSelectDept(dept,label){
+  var sug=document.getElementById("zsuggest"),res=document.getElementById("zresult");
+  sug.innerHTML='';
+  var zi=DEPT_ZONE[dept];
+  if(zi==null){res.innerHTML='<div style="padding:10px;background:#fef3e2;border-radius:6px;font-size:.82rem;color:var(--or)">\u26a0\ufe0f D\u00e9partement '+dept+' non couvert.</div>';return;}
+  pendZone=ZONES[zi];
+  res.innerHTML='<div style="padding:10px 12px;background:#e8f5ee;border-radius:6px;border:1px solid #1a8a4a;font-size:.83rem">'+
+    '\u2705 <strong>'+label+'</strong> \u2192 <strong style="color:#1a8a4a">'+ZONES[zi].label+' \u2014 '+ZONES[zi].val+' \u20ac/cam.</strong><br>'+
+    '<span style="font-size:.75rem;color:var(--tx2)">'+ZONES[zi].range+' de Floriffoux (Belgique)</span></div>';
+  var cs=document.querySelectorAll(".zc");
+  for(var i=0;i<cs.length;i++)cs[i].classList.remove("sel");
+  var el=document.getElementById("zc"+ZONES[zi].id);
+  if(el){el.classList.add("sel");el.scrollIntoView({behavior:"smooth",block:"nearest"});}
+}
+
+var ZONES = [
+  {id:"zg1",val:295,label:"Zone 1",range:"<= 150 km",depts:"08 Ardennes · 02 Aisne · 51 Marne · 55 Meuse · 54 M-et-M · 57 Moselle · 67 Bas-Rhin · 68 Haut-Rhin · 10 Aube · 52 Haute-Marne"},
+  {id:"zg2",val:370,label:"Zone 2",range:"~180 km",depts:"59 Nord · 62 Pas-de-Calais · 80 Somme · 60 Oise · 95 Val-d'Oise · 93 Seine-St-Denis · 77 Seine-et-Marne · 89 Yonne · 21 Cote-d'Or · 25 Doubs"},
+  {id:"zg3",val:480,label:"Zone 3",range:"~250 km",depts:"75 Paris · 92 Hauts-de-Seine · 91 Essonne · 94 Val-de-Marne · 78 Yvelines · 45 Loiret · 28 Eure-et-Loir · 76 Seine-Maritime · 14 Calvados"},
+  {id:"zg4",val:600,label:"Zone 4",range:"~300 km",depts:"35 Ille-et-Vilaine · 56 Morbihan · 22 Cotes-d'Armor · 29 Finistere · 53 Mayenne · 72 Sarthe · 49 Maine-et-Loire · 44 Loire-Atlantique · 85 Vendee"},
+  {id:"zg5",val:800,label:"Zone 5",range:"~400 km",depts:"86 Vienne · 79 Deux-Sevres · 17 Charente-Maritime · 87 Haute-Vienne · 03 Allier · 63 Puy-de-Dome · 71 Saone-et-Loire · 01 Ain · 73 Savoie · 38 Isere"},
+  {id:"zg6",val:950,label:"Zone 6",range:"> 400 km",depts:"33 Gironde · 40 Landes · 64 Pyrenees-Atl · 31 Haute-Garonne · 34 Herault · 13 Bouches-du-Rhone · 84 Vaucluse · 83 Var · 06 Alpes-Maritimes · 69 Rhone"}
+];
+
+var cart = [], uid = 0, curZone = null, pendZone = null;
+
+function fmt(v) { return Number(v).toFixed(2).replace(".", ","); }
+function zCost() { return curZone ? curZone.val : 0; }
+function pLivre(p) { return p.prixNet + zCost() * (p.frac || 0); }
+function fillPct() { var s=0; for(var i=0;i<cart.length;i++) s+=(cart[i].p.frac||0)*cart[i].qty; return s; }
+
+function addCart(idx, isCit) {
+  var p = PRODUCTS[idx];
+  var q = (isCit || !p.palQty) ? 1 : p.palQty;
+  var ex = null;
+  for(var i=0;i<cart.length;i++) if(cart[i].p.art===p.art){ex=cart[i];break;}
+  if(ex) ex.qty+=q; else cart.push({p:p,qty:q,id:uid++});
+  renderCart();
+}
+function chgQty(id, d) {
+  for(var i=0;i<cart.length;i++) {
+    if(cart[i].id===id){cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); break;}
+  }
+  renderCart();
+}
+function rmLine(id) { cart=cart.filter(function(l){return l.id!==id;}); renderCart(); }
+function resetCart() { cart=[]; renderCart(); }
+
+function renderCart() {
+  var el = document.getElementById("cl");
+  if(!cart.length) { el.innerHTML='<div class="ce">Ajoutez des produits au camion</div>'; }
+  else {
+    var h="";
+    for(var i=0;i<cart.length;i++){
+      var l=cart[i], pl=pLivre(l.p), step=(l.p.type==="citerne"||!l.p.palQty)?1:l.p.palQty;
+      h+='<div class="cl"><div><div class="cln">'+l.p.name+'</div><div class="cla">'+l.p.art+'</div></div>'+
+        '<div class="clq"><button onclick="chgQty('+l.id+',-'+step+')">-</button><span>'+l.qty+'</span><button onclick="chgQty('+l.id+','+step+')">+</button></div>'+
+        '<div class="clp">'+fmt(pl*l.qty)+' &#8364;</div>'+
+        '<button class="cld" onclick="rmLine('+l.id+')">x</button></div>';
+    }
+    el.innerHTML=h;
+  }
+  renderTotals(); updateTruck();
+}
+
+function renderTotals() {
+  var z=zCost(), transp=z*fillPct(), subNet=0;
+  for(var i=0;i<cart.length;i++) subNet+=cart[i].p.prixNet*cart[i].qty;
+  var surch=curZone?z*0.066:0, subF=subNet+transp, total=subF+surch;
+  document.getElementById("tf2").textContent=fmt(subF)+" \u20ac";
+  document.getElementById("tt").textContent=fmt(total)+" \u20ac";
+  var rs=document.getElementById("rs");
+  if(curZone&&cart.length>0){rs.style.display="flex";document.getElementById("ts").textContent=fmt(surch)+" \u20ac";}
+  else rs.style.display="none";
+}
+
+function updateTruck() {
+  var f=Math.min(fillPct(),1), pct=Math.round(f*100);
+  document.getElementById("tf").style.width=pct+"%";
+  document.getElementById("tf").style.background=pct>=90?"var(--gr)":pct>=60?"var(--or)":"var(--re)";
+  document.getElementById("pct").textContent=pct+"%";
+}
+
+function getGroup(sec, name) {
+  var g = SEC_MAP[sec];
+  if(!g) return {id:"autres", icon:"📦", label:sec};
+  if(g.id === "__mixed__") {
+    var nu = (name||"").toUpperCase();
+    if(nu.indexOf("FOSSE SEPTIQUE")===0 || nu.indexOf("SANICLAIR")===0)
+      return {id:"fosses", icon:"🪣", label:"Fosses septiques"};
+    if(nu.indexOf("PERFORATION")===0 || nu.indexOf("JOINT")===0)
+      return {id:"filtres", icon:"🔵", label:"Filtres & Accessoires"};
+    return {id:"citernes", icon:"💧", label:"Citernes"};
+  }
+  return g;
+}
+
+function scrollCat(id) {
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+
+// ── Tarif personnalisé ──────────────────────────────────────────
+var PRIX_ORIG = PRODUCTS.map(function(p){return p.prixNet;});
+var tarifCharge = false;
+
+function resetTarif() {
+  PRODUCTS.forEach(function(p,i){p.prixNet = PRIX_ORIG[i];});
+  tarifCharge = false;
+  document.getElementById('tarif-badge').textContent = 'XI';
+  document.getElementById('tarif-badge').onclick = function(){document.getElementById('tarif-input').click();};
+  document.getElementById('tarif-input').value = '';
+  updatePrices();
+}
+
+function importerTarif(input) {
+  var file = input.files[0];
+  if(!file) return;
+  var isCsv = file.name.endsWith('.csv');
+  function parseAndApply() {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var rows;
+        if(isCsv) {
+          rows = e.target.result.split('\n').map(function(l){return l.split(/[,;]/).map(function(c){return c.trim().replace(/"/g,'');});});
+        } else {
+          var wb = XLSX.read(e.target.result, {type:'binary'});
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:''});
+        }
+        var artMap={};
+        PRODUCTS.forEach(function(p){artMap[p.art]=true;});
+        var artCol=-1, priceCol=-1;
+        for(var r=0;r<Math.min(8,rows.length);r++){
+          var row=rows[r];
+          for(var c=0;c<row.length;c++){
+            var cell=String(row[c]).trim();
+            if(artMap[cell]||artMap[String(Math.round(parseFloat(cell)))]){artCol=c;break;}
+          }
+          if(artCol>-1) break;
+        }
+        if(artCol===-1){alert('❌ Colonne codes articles introuvable (ex: 444872).');return;}
+        var dataStart=0;
+        for(var r2=0;r2<rows.length;r2++){
+          var k=String(rows[r2][artCol]).trim();
+          if(artMap[k]||artMap[String(Math.round(parseFloat(k)))]){dataStart=r2;break;}
+        }
+        var testRow=rows[dataStart];
+        for(var c2=0;c2<testRow.length;c2++){
+          if(c2===artCol) continue;
+          var v=parseFloat(String(testRow[c2]).replace(',','.'));
+          if(!isNaN(v)&&v>0.5&&v<50000){priceCol=c2;break;}
+        }
+        if(priceCol===-1){alert('❌ Colonne de prix introuvable.');return;}
+        var updated=0;
+        rows.forEach(function(row){
+          var art=String(row[artCol]).trim();
+          var artNum=String(Math.round(parseFloat(art)));
+          var prix=parseFloat(String(row[priceCol]).replace(',','.'));
+          if(isNaN(prix)||prix<=0) return;
+          PRODUCTS.forEach(function(p){if(p.art===art||p.art===artNum){p.prixNet=prix;updated++;}});
+        });
+        if(updated===0){alert('❌ Aucun article mis à jour.');return;}
+        tarifCharge=true;
+        var badge=document.getElementById('tarif-badge');
+        badge.textContent='📊 '+file.name.slice(0,18)+'… ✕';
+        badge.onclick=resetTarif;
+        badge.style.background='var(--gr)';
+        updatePrices();
+        alert('✅ Tarif chargé — '+updated+' article(s) mis à jour.');
+      } catch(err){alert('❌ Erreur : '+err.message);}
+    };
+    if(isCsv) reader.readAsText(file,'utf-8');
+    else reader.readAsBinaryString(file);
+  }
+  // Lazy load SheetJS only when needed for .xlsx
+  if(isCsv||typeof XLSX!=='undefined'){parseAndApply();return;}
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  s.onload=parseAndApply;
+  s.onerror=function(){alert('❌ Parseur Excel indisponible (internet requis). Utilisez un CSV.');};
+  document.head.appendChild(s);
+}
+// ────────────────────────────────────────────────────────────────
+
+function selectCat(id) {
+  currentCat = id;
+  renderCatalogue();
+}
+
+function renderCatalogue() {
+  var catGroups={}, catOrder=[];
+  for(var i=0;i<PRODUCTS.length;i++){
+    var p=PRODUCTS[i];
+    if(EXCLUDE_SECTIONS[p.section]) continue;
+    var g=getGroup(p.section, p.name);
+    if(!catGroups[g.id]){catGroups[g.id]={icon:g.icon,label:g.label,sections:{}};catOrder.push(g.id);}
+    if(!catGroups[g.id].sections[p.section]) catGroups[g.id].sections[p.section]=[];
+    catGroups[g.id].sections[p.section].push({p:p,idx:i});
+  }
+  var ordered=[];
+  for(var fi=0;fi<FIXED_ORDER.length;fi++){if(catGroups[FIXED_ORDER[fi]])ordered.push(FIXED_ORDER[fi]);}
+  for(var ci=0;ci<catOrder.length;ci++){if(FIXED_ORDER.indexOf(catOrder[ci])===-1)ordered.push(catOrder[ci]);}
+  catOrder=ordered;
+
+  // Auto-select first category if none or invalid
+  if(!currentCat||!catGroups[currentCat]) currentCat=catOrder[0];
+
+  // Nav: horizontal category selector
+  var nav=document.getElementById("nav"), navH="";
+  for(var gi=0;gi<catOrder.length;gi++){
+    var gid=catOrder[gi], grp=catGroups[gid];
+    navH+='<button class="nb'+(gid===currentCat?' nba':'')+'" onclick="selectCat(\''+gid+'\')">'+grp.icon+' '+grp.label+'</button>';
+  }
+  nav.innerHTML=navH;
+
+  // Main: selected category only
+  var selGrp=catGroups[currentCat];
+  var cat=document.getElementById("cat"), catH="";
+  if(selGrp){
+    catH='<div class="cg" id="'+currentCat+'"><div class="ch">'+selGrp.icon+' '+selGrp.label+'</div>';
+    var secs=Object.keys(selGrp.sections);
+    for(var si=0;si<secs.length;si++){
+      var sec=secs[si], items=selGrp.sections[sec];
+      catH+='<div class="sh" id="sec'+si+'">'+sec+' <span style="font-size:.65rem;font-weight:400;opacity:.7">('+items.length+' réf.)</span></div><div class="gr">';
+      for(var ii=0;ii<items.length;ii++) catH+=cardHTML(items[ii].p,items[ii].idx);
+      catH+='</div>';
+    }
+    catH+='</div>';
+  }
+  cat.innerHTML=catH;
+
+  // Sidebar: sections of selected category only
+  var sb=document.getElementById("sidebar"), sbH="";
+  if(selGrp){
+    var secs=Object.keys(selGrp.sections);
+    sbH='<div class="sg"><div class="sgh2">'+selGrp.icon+' '+selGrp.label+'</div><div class="sgs">';
+    for(var si=0;si<secs.length;si++){
+      var cnt=selGrp.sections[secs[si]].length;
+      sbH+='<a class="sgi" onclick="document.getElementById(\'sec'+si+'\').scrollIntoView({behavior:\'smooth\'})">'+secs[si]+'<span class="sgc">'+cnt+'</span></a>';
+    }
+    sbH+='</div></div>';
+  }
+  sb.innerHTML=sbH;
+}
+
+function cardHTML(p, idx) {
+  var isCit=p.type==="citerne";
+  var btnLbl=(isCit||!p.palQty)?"+1 unite":"+1 palette";
+  var tag="";
+  if(!isCit&&p.palQty) tag='<div class="ct">'+p.palQty+' art./pal.</div>';
+  var priceH=curZone
+    ?'<div class="cf">'+fmt(pLivre(p))+' \u20ac <span style="font-size:.62rem;font-weight:400;color:var(--tx2)">franco Z'+(ZONES.indexOf(curZone)+1)+'</span></div><div class="cb">Base: '+fmt(p.prixNet)+' \u20ac HT</div>'
+    :'<div class="cf" style="color:var(--tx2)">'+fmt(p.prixNet)+' \u20ac <span style="font-size:.62rem;font-weight:400">net base HT</span></div><div class="cz" style="font-size:.63rem">+transport selon zone</div>';
+  var fm=FT_MAP[p.art]||'', fmParts=fm.split(','), ftFile=fmParts[0]||'', poseFile=fmParts[1]||'';
+  var ftBtns='';
+  if(ftFile) ftBtns+='<a class="bft" href="'+_FT+ftFile+'" target="_blank" title="Fiche technique">📄 FT</a>';
+  if(poseFile) ftBtns+='<a class="bft" href="'+_POSE+poseFile+'" target="_blank" title="Fiche de pose">🔧 Pose</a>';
+  return '<div class="card"><div class="ca">'+p.art+'</div><div class="cn">'+p.name+'</div>'+tag+priceH+
+    '<div class="card-btns"><button class="ba" style="flex:1" onclick="addCart('+idx+','+isCit+')">'+btnLbl+'</button>'+ftBtns+'</div></div>';
+}
+
+function updatePrices(){renderCatalogue();renderCart();}
+
+function openZone() {
+  var g=document.getElementById("zg"), h="";
+  for(var i=0;i<ZONES.length;i++){
+    var z=ZONES[i], sel=(curZone&&curZone.id===z.id)?" sel":"";
+    h+='<div class="zc'+sel+'" id="zc'+z.id+'" data-zid="'+z.id+'" onclick="selZone(this.dataset.zid)">'+
+      '<h4>'+z.label+' - '+z.val+' &#8364;/cam.</h4>'+
+      '<div class="zr">'+z.range+'</div>'+
+      '<div class="zco">Transport: '+z.val+' &#8364;</div>'+
+      '<div class="zd">'+z.depts+'</div></div>';
+  }
+  g.innerHTML=h;
+  if(curZone) pendZone=curZone;
+  document.getElementById("zm").classList.add("op");
+}
+function closeZone(){
+  if(!curZone && !pendZone) return; // Bloque si rien sélectionné
+  document.getElementById("zm").classList.remove("op");
+}
+function selZone(id){
+  for(var i=0;i<ZONES.length;i++) if(ZONES[i].id===id){pendZone=ZONES[i];break;}
+  var cs=document.querySelectorAll(".zc");
+  for(var i=0;i<cs.length;i++) cs[i].classList.remove("sel");
+  var el=document.getElementById("zc"+id);
+  if(el) el.classList.add("sel");
+}
+function applyZone(){
+  if(!pendZone) return;
+  curZone=pendZone;
+  document.getElementById("zd").textContent=curZone.label+" - "+curZone.val+" \u20ac/cam. ("+curZone.range+")";
+  document.getElementById("zbanv").textContent=curZone.label+" — "+curZone.val+" \u20ac/cam. ("+curZone.range+") ✓";
+  document.getElementById("zbanner").style.background="var(--gr)";
+  var zmx=document.getElementById("zmx"); if(zmx) zmx.style.display="inline";
+  var zmclose=document.getElementById("zmclose"); if(zmclose) zmclose.style.display="inline";
+  closeZone(); updatePrices();
+}
+
+function doPDF() {
+  if(!cart.length){alert("Le camion est vide.");return;}
+  if(!curZone){alert("⚠️ Sélectionnez une zone de livraison avant de générer le PDF pour obtenir les prix franco et la surcharge UPTR.");return;}
+  var z=curZone?curZone.label:"Zone non définie", zv=zCost(), transp=zv*fillPct(), subNet=0;
+  for(var i=0;i<cart.length;i++) subNet+=cart[i].p.prixNet*cart[i].qty;
+  var surch=zv*0.066, subF=subNet+transp, total=subF+surch, rows="";
+  var totalQte=0, totalItems=0;
+  for(var i=0;i<cart.length;i++){
+    var l=cart[i]; totalQte+=l.qty; totalItems++;
+    var pl=pLivre(l.p);
+    rows+="<tr><td style='padding:4px 6px;border-bottom:1px solid #eee;font-family:monospace;font-size:11px'>"+l.p.art+"</td>"+
+      "<td style='padding:4px 6px;border-bottom:1px solid #eee;font-size:11px'>"+l.p.name+"</td>"+
+      "<td style='padding:4px 6px;border-bottom:1px solid #eee;text-align:center;font-size:11px'>"+l.qty+"</td>"+
+      "<td style='padding:4px 6px;border-bottom:1px solid #eee;text-align:right;font-size:11px'>"+fmt(pl)+" \u20ac</td>"+
+      "<td style='padding:4px 6px;border-bottom:1px solid #eee;text-align:right;font-weight:600;font-size:11px'>"+fmt(pl*l.qty)+" \u20ac</td></tr>";
+  }
+  var pct=Math.round(fillPct()*100);
+  var dateStr=new Date().toLocaleDateString("fr-FR");
+  var w=window.open("","_blank");
+  w.document.write("<!DOCTYPE html><html><head><meta charset=UTF-8><title>Franco Chausson - Remacle Beton</title>"+
+    "<style>body{font-family:Arial,sans-serif;margin:0;padding:24px;font-size:12px;color:#1a1d23;}"+
+    "h2{color:#1a6fb5;margin:0;font-size:18px;}"+
+    ".hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1a6fb5;padding-bottom:12px;margin-bottom:14px;}"+
+    ".logo-block{display:flex;flex-direction:column;}"+
+    ".sub{color:#5a6072;font-size:10px;margin-top:2px;}"+
+    ".addr{font-size:10px;color:#5a6072;margin-top:6px;line-height:1.5;}"+
+    ".recap{text-align:right;}"+
+    ".recap h3{color:#1a6fb5;margin:0 0 4px 0;font-size:14px;}"+
+    ".info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}"+
+    ".info-box{background:#f4f5f7;border-radius:6px;padding:10px 12px;}"+
+    ".info-box h4{margin:0 0 6px 0;font-size:11px;text-transform:uppercase;color:#5a6072;letter-spacing:.5px;}"+
+    ".info-box p{margin:2px 0;font-size:11px;}"+
+    ".fill-bar{background:#e2e5ea;border-radius:4px;height:10px;margin:6px 0;}"+
+    ".fill-bar-inner{background:"+(pct>90?"#c0392b":pct>70?"#e07b00":"#1a6fb5")+";height:10px;border-radius:4px;width:"+Math.min(pct,100)+"%;}"+
+    "table{width:100%;border-collapse:collapse;margin:12px 0;}"+
+    "thead tr{background:#1a6fb5;color:#fff;}"+
+    "th{padding:6px 6px;text-align:left;font-size:11px;font-weight:600;}"+
+    "th:last-child,th:nth-child(4),th:nth-child(3){text-align:right;}"+
+    "th:nth-child(3){text-align:center;}"+
+    "tbody tr:nth-child(even){background:#f8f9fb;}"+
+    ".tr-transp td{background:#e8f5ee;color:#1a8a4a;font-weight:600;font-size:11px;padding:5px 6px;}"+
+    ".tr-surch td{background:#fef3e2;color:#e07b00;font-size:11px;padding:5px 6px;}"+
+    ".totals{margin-top:8px;border-top:2px solid #e2e5ea;padding-top:8px;}"+
+    ".tot-row{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;}"+
+    ".tot-row.green{color:#1a8a4a;font-weight:600;}"+
+    ".tot-row.orange{color:#e07b00;}"+
+    ".tot-row.big{border-top:2px solid #1a6fb5;margin-top:6px;padding-top:6px;font-size:15px;font-weight:700;color:#1a6fb5;}"+
+    ".bank{margin-top:14px;padding:10px 12px;background:#f4f5f7;border-radius:6px;font-size:10px;color:#5a6072;}"+
+    ".bank strong{color:#1a1d23;}"+
+    ".delivery{margin-top:10px;padding:10px 12px;border:1px solid #1a6fb5;border-radius:6px;font-size:10px;color:#1a1d23;}"+
+    ".footer{margin-top:16px;padding-top:8px;border-top:1px solid #e2e5ea;font-size:9px;color:#999;display:flex;justify-content:space-between;}"+
+    "@media print{body{padding:12px;}}</style></head><body>"+
+    "<div class='hdr'>"+
+    "<div class='logo-block'>"+
+    "<img src='https://www.remacle.be/themes/gbltheme/logo.svg' alt='Remacle' style='height:38px;max-width:180px;margin-bottom:6px;' onerror=\"this.style.display='none'\">"+
+    "<div class='sub'>Catalogue Chausson Mat\u00e9riaux / Chausson TP \u2014 Prix Franco France 2026</div>"+
+    "<div class='addr'>Remacle SA \u00b7 Rue Sous-La-Ville 8 \u00b7 B-5150 Floriffoux (Belgique)<br>T : +32 81 44 88 88 \u00b7 info@remacle.be \u00b7 www.remacle.be<br>TVA : BE 0402 569 893 \u00b7 RPM Namur</div>"+
+    "</div>"+
+    "<div class='recap'>"+
+    "<h3>R\u00e9capitulatif commande</h3>"+
+    "<p style='margin:2px 0;font-size:11px'>Date : "+dateStr+"</p>"+
+    "<p style='margin:2px 0;font-size:11px;font-weight:600;color:#1a6fb5'>Christophe Decoster</p>"+
+    "<p style='margin:2px 0;font-size:10px;color:#5a6072'>Country Manager France</p>"+
+    "<p style='margin:2px 0;font-size:10px'>+32 495 80 69 75 \u00b7 cdc@remacle.be</p>"+
+    "</div></div>"+
+    "<div class='info-grid'>"+
+    "<div class='info-box'>"+
+    "<h4>Zone &amp; Transport</h4>"+
+    "<p><strong>"+z+"</strong> \u2014 "+zv+" \u20ac/camion</p>"+
+    "<p style='font-size:10px;color:#5a6072'>"+(curZone?curZone.range+' \u00b7 '+curZone.depts.split(' \u00b7 ').slice(0,4).join(', ')+'...':'Zone non définie')+"</p>"+
+    "<p style='margin-top:4px'>Taux de remplissage : <strong>"+pct+"%</strong> ("+totalQte+" u. / "+totalItems+" r\u00e9f.)</p>"+
+    "<div class='fill-bar'><div class='fill-bar-inner'></div></div>"+
+    "</div>"+
+    "<div class='info-box'>"+
+    "<h4>Agence / Client</h4>"+
+    "<p><strong>"+(document.querySelector('#comptoir')&&document.querySelector('#comptoir').value||'Chausson Mat\u00e9riaux')+"</strong></p>"+
+    "<p>"+(document.querySelector('#cp')&&document.querySelector('#cp').value||'')+
+    (document.querySelector('#ville')&&document.querySelector('#ville').value?' '+document.querySelector('#ville').value:'')+"</p>"+
+    "<p>"+(document.querySelector('#emailagence')&&document.querySelector('#emailagence').value||'')+"</p>"+
+    "<p style='color:#5a6072'>"+(document.querySelector('#refcde')&&document.querySelector('#refcde').value?'R\u00e9f : '+document.querySelector('#refcde').value:'')+"</p>"+
+    "</div></div>"+
+    "<p style='font-size:11px;font-weight:700;color:#1a1d23;margin:8px 0 2px 0'>D\u00c9TAIL DE LA COMMANDE</p>"+
+    "<table><thead><tr>"+
+    "<th>Art. n\u00b0</th><th>D\u00e9signation</th><th style='text-align:center'>Qt\u00e9</th><th style='text-align:right'>Prix franco/u HT</th><th style='text-align:right'>Total franco HT</th>"+
+    "</tr></thead><tbody>"+rows+
+    (surch>0?"<tr class='tr-surch'><td colspan='4'>\u26fd Suppl. carburant UPTR 6,6% \u00b7 art. 525845<br><span style='font-size:9px;font-style:italic'>Suppl\u00e9ment temporaire \u2014 conforme directive UPTR carburant</span></td><td style='text-align:right'>"+fmt(surch)+" \u20ac HT</td></tr>":"<tr class='tr-surch'><td colspan='4'>\u26fd Suppl. carburant UPTR 6,6% \u00b7 art. 525845<br><span style='font-size:9px;font-style:italic'>Suppl\u00e9ment temporaire \u2014 conforme directive UPTR carburant</span></td><td style='text-align:right'>"+fmt(surch)+" \u20ac HT</td></tr>")+
+    "</tbody></table>"+
+    "<div class='totals'>"+
+    "<div class='tot-row'><span>Sous-total franco HT (transport inclus dans les prix)</span><span>"+fmt(subF)+" \u20ac</span></div>"+
+    "<div class='tot-row orange'><span>\u26fd Surcharge carburant UPTR 6,6% (art. 525845)</span><span>"+fmt(surch)+" \u20ac</span></div>"+
+    "<div class='tot-row big'><span>TOTAL FRANCO HT</span><span>"+fmt(total)+" \u20ac</span></div>"+
+    "</div>"+
+    "<div class='bank'><strong>Coordonn\u00e9es bancaires</strong><br>"+
+    "KBC \u00b7 IBAN : BE61 7330 4730 9817 \u00b7 BIC : KREDBEBB<br>"+
+    "BELFIUS \u00b7 IBAN : BE71 5645 1404 0069 \u00b7 BIC : GKCCBEBB</div>"+
+    "<div class='delivery'>\uD83D\uDCE6 <strong>Date de livraison</strong> \u2014 Envoyez ce document \u00e0 <a href='mailto:info@remacle.be'>info@remacle.be</a> pour conna\u00eetre votre date de livraison estim\u00e9e.<br>"+
+    "D\u00e9lai habituel : 1 \u00e0 3 semaines selon planning de production et de livraison.</div>"+
+    "<div class='footer'><span>Remacle SA \u00b7 TVA BE 0402 569 893 \u00b7 RPM Namur \u00b7 www.remacle.be \u2014 Tarif nets franco HT 2026</span><span>G\u00e9n\u00e9r\u00e9 le "+dateStr+"</span></div>"+
+    "</body></html>");
+  w.document.close(); w.print();
+}
+
+function doMail() {
+  if(!cart.length){alert("Le camion est vide.");return;}
+  var body="Offre franco Chausson:\n\n";
+  for(var i=0;i<cart.length;i++){var l=cart[i];body+="* "+l.p.art+" - "+l.p.name+": "+l.qty+" u x "+fmt(pLivre(l.p))+" EUR = "+fmt(pLivre(l.p)*l.qty)+" EUR\n";}
+  var transp=zCost()*fillPct(), subNet=0;
+  for(var i=0;i<cart.length;i++) subNet+=cart[i].p.prixNet*cart[i].qty;
+  var surch=zCost()*0.066, subF=subNet+transp, total=subF+surch;
+  body+="\nSous-total franco HT : "+fmt(subF)+" EUR";
+  if(surch>0) body+="\nSuppl. carburant UPTR 6,6% : "+fmt(surch)+" EUR";
+  body+="\nTOTAL FRANCO HT : "+fmt(total)+" EUR";
+  var agence=document.querySelector('#comptoir')&&document.querySelector('#comptoir').value||'';
+  var subj="Offre franco Remacle"+(agence?" – "+agence:"")+" – "+(curZone?curZone.label:"zone non définie");
+  window.location.href="mailto:?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+}
+
+// Init au chargement
+renderCatalogue();
+</script></body></html>
